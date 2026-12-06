@@ -5,6 +5,10 @@ use Dompdf\Options;
 class OrgelbankAuftragsbogenPDF
 {
 
+    /**
+     * 
+     * @var Dompdf
+     */
     private $pdf = null;
 
     public function __construct()

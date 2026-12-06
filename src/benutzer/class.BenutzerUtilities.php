@@ -7,12 +7,12 @@ class BenutzerUtilities
 {
 
     /**
-     * Ermittelt die Benutzer Soll-Wochenstunden aus der Datenbank
+     * Ermittelt die pro Benutzer konfigurierten Soll-Wochenstunden aus der Datenbank.
      *
-     * @param String $benutzerID            
-     * @return int Stunden Anzahl
+     * @param int $benutzerID            
+     * @return float Stunden Anzahl
      */
-    public static function getBenutzerSollStunden($benutzerID)
+    public static function getBenutzerSollStunden($benutzerID): float
     {
         $sql = "SELECT 
 					*
@@ -25,13 +25,12 @@ class BenutzerUtilities
     }
 
     /**
-     *
      * Ermittelt die Soll Stunden abzgl. Feiertage
      *
      * @param int $benutzerID            
      * @param int $wochenTimeStamp            
      */
-    public static function getBenutzerSollWochenStunden($benutzerID, $wochenTimeStamp)
+    public static function getBenutzerSollWochenStunden($benutzerID, $wochenTimeStamp): array
     {
         $sql = "SELECT 
 					*
@@ -68,7 +67,13 @@ class BenutzerUtilities
         return $retVal;
     }
 
-    public static function getMitarbeiterAufgabe($iAufgabeID)
+    /**
+     * Gibt alle Mitarbeiter zurück, die dieser Aufgabe zugewiesen sind.
+     * 
+     * @param int $iAufgabeID 
+     * @return DatabaseStorageObjektCollection 
+     */
+    public static function getMitarbeiterAufgabe($iAufgabeID): DatabaseStorageObjektCollection
     {
         $sql = "SELECT 
 					b.*, IFNULL(am.au_id,0) as freigeschaltet, " . $iAufgabeID . " as au_id
@@ -82,7 +87,13 @@ class BenutzerUtilities
         return BenutzerUtilities::queryDBforAufgabeMitarbeiter($sql);
     }
 
-    public static function loadByBenutzername($benutzername)
+    /**
+     * Laedt einen Benutzer anhand des Benutzernamens aus der Datenbank.
+     * 
+     * @param string $benutzername 
+     * @return Benutzer|false Benutzer Objekt oder false, wenn kein Benutzer gefunden wurde 
+     */
+    public static function loadByBenutzername($benutzername): Benutzer|false
     {
         $sql = "SELECT 
 					*
@@ -96,12 +107,12 @@ class BenutzerUtilities
     }
     
     /**
-     * 
-     * @param unknown $passwort
-     * @param string $pKlarText
+     * Load a user object by PIN (not password). 
+     * @param string $passwort
+     * @param boolean $pKlarText
      * @return boolean|Benutzer
      */
-    public static function loadByPin($passwort, $pKlarText = false)
+    public static function loadByPin($passwort, $pKlarText = false): false|Benutzer
     {
         if($pKlarText == true) {
             $passwort = PasswordUtility::encrypt($passwort);
@@ -131,7 +142,7 @@ class BenutzerUtilities
      * @param boolean $pKlarText
      * @return boolean
      */
-    public static function authorisiereBenutzerdaten($benutzernamen, $passwort, $pKlarText = false)
+    public static function authorisiereBenutzerdaten($benutzernamen, $passwort, $pKlarText = false): bool
     {
         if ($benutzernamen === null || trim((string) $benutzernamen) === "") {
             return false;
@@ -154,7 +165,13 @@ class BenutzerUtilities
         return DB::getInstance()->getMysqlNumRows($sql) == 1;
     }
 
-    public static function exists($username)
+    /**
+     * Check if user exists in the database.
+     * 
+     * @param string $username 
+     * @return bool true if user exists, false otherwise
+     */
+    public static function exists($username): bool
     {
         $sql = "SELECT
 					* 
@@ -171,7 +188,7 @@ class BenutzerUtilities
      * @param String $strOrderBy            
      * @return DatabaseStorageObjektCollection
      */
-    public static function getBenutzer($strOrderBy = "")
+    public static function getBenutzer($strOrderBy = ""): DatabaseStorageObjektCollection
     {
         $sql = "SELECT
 					*
@@ -190,10 +207,10 @@ class BenutzerUtilities
     /**
      * Gibt alle Benutzer zurück, die für die Zeiterfassung freigeschaltet sind
      *
-     * @param unknown_type $strOrderBy            
-     * @return unknown
+     * @param string $strOrderBy            
+     * @return DatabaseStorageObjektCollection
      */
-    public static function getZeiterfassungsBenutzer($strOrderBy = "")
+    public static function getZeiterfassungsBenutzer($strOrderBy = ""): DatabaseStorageObjektCollection
     {
         $sql = "SELECT
 					*
@@ -216,7 +233,7 @@ class BenutzerUtilities
      * @param String $strOrderBy            
      * @return DatabaseStorageObjektCollection
      */
-    public static function getAlleBenutzer($strOrderBy = "")
+    public static function getAlleBenutzer($strOrderBy = ""): DatabaseStorageObjektCollection
     {
         $sql = "SELECT
 					*
@@ -226,7 +243,12 @@ class BenutzerUtilities
         return BenutzerUtilities::queryDB($sql);
     }
 
-    public static function berechneUeberstunden($iBenutzerId)
+    /**
+     * Berechnet alle Ueberstundens des Mitarbeiters ueber den gesamten Zeitraum.
+     * @param int $iBenutzerId 
+     * @return float 
+     */
+    public static function berechneUeberstunden($iBenutzerId): float
     {
         $sql = "SELECT sum(aw_stunden_dif) as summe FROM arbeitswoche WHERE be_id = " . $iBenutzerId;
         $r = DB::getInstance()->SelectQuery($sql);
@@ -237,7 +259,13 @@ class BenutzerUtilities
         return - 1;
     }
 
-    private static function queryDB($sql)
+    /**
+     * Query database and get user information.
+     * 
+     * @param string $sql 
+     * @return DatabaseStorageObjektCollection 
+     */
+    private static function queryDB($sql): DatabaseStorageObjektCollection
     {
         $oDSOC = new DatabaseStorageObjektCollection();
         if (($res = DB::getInstance()->SelectQuery($sql)) !== false) {
@@ -252,7 +280,12 @@ class BenutzerUtilities
         return $oDSOC;
     }
 
-    private static function queryDBforAufgabeMitarbeiter($sql)
+    /**
+     * Query database and get AufgabeMitarbeiter objects.
+     * @param string $sql 
+     * @return DatabaseStorageObjektCollection 
+     */
+    private static function queryDBforAufgabeMitarbeiter($sql): DatabaseStorageObjektCollection
     {
         $oDSOC = new DatabaseStorageObjektCollection();
         if (($res = DB::getInstance()->SelectQuery($sql)) !== false) {
