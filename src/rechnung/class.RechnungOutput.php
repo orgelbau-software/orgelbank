@@ -89,8 +89,18 @@ abstract class RechnungOutput
         $ordner = RECHNUNGDIR . $jahr . "/" . $this->unterordner;
         
         $rechNr = str_replace("/", "-", $this->rechnung->getNummer());
-        $kirche = str_replace("/", "-", ($this->gemeinde->getKirche() != "" ? $this->gemeinde->getKirche() : "leer"));
-        $dateiname = $kirche . "-" . $rechNr;
+
+
+
+        
+        $standardSortierung = ConstantLoader::getGemeindeListeStandardSortierung();
+        if ($standardSortierung == "ort") {
+            $kircheOderOrt = str_replace("/", "-", ($this->gemeinde->getKirche() != "" ? $this->gemeinde->getKirche() : "leer"));
+        } else {
+            $kircheOderOrt = str_replace("/", "-", ($this->gemeinde->getKirche() != "" ? $this->gemeinde->getKirche() : "leer"));
+        }
+
+        $dateiname = $kircheOderOrt . "-" . $rechNr;
         $dateiname = Utilities::ersetzeZeichen($dateiname);
         
         if (! is_dir($ordner)) {

@@ -354,7 +354,7 @@ abstract class DatabaseStorageObjekt
      *
      * @return boolean
      */
-    public function isPersistent()
+    public function isPersistent(): bool
     {
         return $this->isPersistent;
     }

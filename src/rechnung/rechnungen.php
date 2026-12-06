@@ -14,6 +14,8 @@ if ($user->validateSession() == false) {
     die("keine gueltige session");
 }
 
+ConstantLoader::performAutoload();
+
 if (isset($_GET['action'])) {
     if (isset($_GET['gid'], $_GET['action'], $_GET['target']) && $_GET['action'] == "ajax") {
         
@@ -180,6 +182,8 @@ if (isset($_GET['action'])) {
         RechnungController::verbucheEingangsRechnung();
     } elseif ($_GET['action'] == "rechnungspositionen") {
         RechnungController::sucheRechnungsPosition();
+    } elseif ($_GET['action'] == "xrechnung") {
+        RechnungController::erstelleXRechnung();
     } else {
         throw new IllegalArgumentException("Ungueltiges oder fehlendes Parameter, GET=" . json_encode($_GET) . ", POST=" . json_encode($_POST));
     }

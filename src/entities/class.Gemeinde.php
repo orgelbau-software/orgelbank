@@ -1,36 +1,96 @@
 <?php
 
+/**
+ * Gemeinde
+ * 
+ * @package 
+ */
 class Gemeinde extends SimpleDatabaseStorageObjekt
 {
 
+    /**
+     * KirchenID.
+     * @var int
+     */
     private $iKID;
     
+    /**
+     * KundenNr
+     * @var string KundenNr
+     */
     private $strKundenNr;
 
+    /**
+     * Name der Kirche
+     * @var string
+     */
     private $strKirche;
 
+    /**
+     * 
+     * @var string Rechnungs Anschrift
+     */
     private $strRAnschrift;
 
+    /**
+     * 
+     * @var string Rechnungsanschrift Name
+     */
     private $strRGemeinde;
 
+    /**
+     * Bezirk
+     * 
+     * @var int Bezirk
+     */
     private $iBID;
 
+    /**
+     * Distanz von der Firmenadresse zur Gemeinde
+     * @var float Distanz in KM
+     */
     private $iDistanz;
 
+    /**
+     * Fahrtzeit von der Firmenadresse zur Gemeinde
+     * @var string Fahrtzeit in HH:MM
+     */
     private $strFahrtzeit;
 
+    /**
+     * Status der Gemeinde. Geloescht oder Aktiv.
+     * @var string
+     */
     private $strAktiv;
 
+    /**
+     * @var int Ansprechpartner ID des Hauptansprechpartners
+     */
     private $iAID;
 
+    /**
+     * 
+     * @var int AdressID der Kirchenanschrift
+     */
     private $iKircheAdressId;
 
+    /**
+     * AdressID der Rechnungsanschrift
+     * @var int AdressID der Rechnungsanschrift
+     */
     private $iRechnungAdressId;
 
-    private $iKircheAdress = null;
- // not persistent
-    private $iRechnungAdress = null;
- // not persistent
+    /**
+     * @var Adresse Not Persistent. Adresse der Kirche als Text
+     */
+    private $iKircheAdress = null; // not persistent
+
+    /**
+     * 
+     * @var Adresse Not Persistent. Rechnungsadresse der Kirche als Text
+     */
+    private $iRechnungAdress = null; // not persistent
+
     public function __construct($iID = 0, $primaryKey = "g_id", $tableName = "gemeinde", $tablePrefix = "g_")
     {
         parent::__construct($iID, $primaryKey, $tableName, $tablePrefix);
@@ -79,7 +139,7 @@ class Gemeinde extends SimpleDatabaseStorageObjekt
         $this->setRechnungAdressId($rs['g_rechnung_aid']);
         $this->setCreatedAt($rs['g_createdate']);
         
-        $this->isPersistent(true);
+        $this->setPersistent(true);
     }
 
     public function loeschen()
@@ -112,46 +172,51 @@ class Gemeinde extends SimpleDatabaseStorageObjekt
         parent::speichern($objektNachSpeichernNeuLaden);
     }
 
-    public function getAID()
+    public function getAID(): int
     {
         return $this->iAID;
     }
 
-    public function getBID()
+    public function getBID(): int
     {
         return $this->iBID;
     }
 
-    public function getDistanz()
+    public function getDistanz(): float
     {
         return $this->iDistanz;
     }
 
-    public function getKID()
+    public function getKID(): int
     {
         return $this->iKID;
     }
 
-    public function getAktiv()
+    public function getAktiv(): string|null
     {
         return $this->strAktiv;
     }
 
-    public function getFahrtzeit()
+    public function getFahrtzeit(): string|null
     {
         return $this->strFahrtzeit;
     }
 
-    public function getRAnschrift()
+    public function getRAnschrift(): string|null
     {
         return $this->strRAnschrift;
     }
 
-    public function getRGemeinde()
+    public function getRGemeinde(): string|null
     {
         return $this->strRGemeinde;
     }
 
+    /**
+     * 
+     * @param int $iAID ID des Hauptansprechpartner.
+     * @return void 
+     */
     public function setAID($iAID)
     {
         if ($this->iAID != $iAID) {
@@ -160,6 +225,11 @@ class Gemeinde extends SimpleDatabaseStorageObjekt
         }
     }
 
+    /**
+     * 
+     * @param int $iBID ID des Bezirks.
+     * @return void 
+     */
     public function setBID($iBID)
     {
         if ($this->iBID != $iBID) {
@@ -168,7 +238,12 @@ class Gemeinde extends SimpleDatabaseStorageObjekt
         }
     }
 
-    public function setDistanz($iDistanz)
+    /**
+     * 
+     * @param float $iDistanz Distanz in KM zum Firmensitz.
+     * @return void 
+     */
+    public function setDistanz($iDistanz): void
     {
         if ($this->iDistanz != $iDistanz) {
             $this->iDistanz = $iDistanz;
@@ -176,7 +251,13 @@ class Gemeinde extends SimpleDatabaseStorageObjekt
         }
     }
 
-    public function setKID($iKID)
+    /**
+     * Konfession der Gemeinde.
+     * 
+     * @param int $iKID ID der Konfession.
+     * @return void 
+     */
+    public function setKID($iKID): void
     {
         if ($this->iKID != $iKID) {
             $this->iKID = $iKID;
@@ -184,7 +265,12 @@ class Gemeinde extends SimpleDatabaseStorageObjekt
         }
     }
 
-    public function setAktiv($strAktiv)
+    /**
+     * 
+     * @param string $strAktiv Status der Gemeinde
+     * @return void 
+     */
+    public function setAktiv($strAktiv): void
     {
         if ($this->strAktiv != $strAktiv) {
             $this->strAktiv = $strAktiv;
@@ -192,7 +278,12 @@ class Gemeinde extends SimpleDatabaseStorageObjekt
         }
     }
 
-    public function setFahrtzeit($strFahrtzeit)
+    /**
+     * 
+     * @param float $strFahrtzeit Fahrtzeit in HH:MM vom Firmensitz
+     * @return void 
+     */
+    public function setFahrtzeit($strFahrtzeit): void
     {
         if ($this->strFahrtzeit != $strFahrtzeit) {
             $this->strFahrtzeit = $strFahrtzeit;
@@ -200,7 +291,12 @@ class Gemeinde extends SimpleDatabaseStorageObjekt
         }
     }
 
-    public function setRAnschrift($strRAnschrift)
+    /**
+     * 
+     * @param string $strRAnschrift Rechnungsanschrift
+     * @return void 
+     */
+    public function setRAnschrift($strRAnschrift): void
     {
         if ($this->strRAnschrift != $strRAnschrift) {
             $this->strRAnschrift = $strRAnschrift;
@@ -208,7 +304,12 @@ class Gemeinde extends SimpleDatabaseStorageObjekt
         }
     }
 
-    public function setRGemeinde($strRGmeinde)
+    /**
+     * Rechnungsanschrift
+     * @param string $strRGmeinde Rechnungsanschrift Name.
+     * @return void 
+     */
+    public function setRGemeinde($strRGmeinde): void
     {
         if ($this->strRGemeinde != $strRGmeinde) {
             $this->strRGemeinde = $strRGmeinde;
@@ -216,11 +317,16 @@ class Gemeinde extends SimpleDatabaseStorageObjekt
         }
     }
 
-    public function getKirche()
+    public function getKirche(): string
     {
         return $this->strKirche;
     }
 
+    /**
+     * 
+     * @param string $strKirche Name der Kirche
+     * @return void 
+     */
     public function setKirche($strKirche)
     {
         if ($this->strKirche != $strKirche) {
@@ -271,44 +377,27 @@ class Gemeinde extends SimpleDatabaseStorageObjekt
      * @return DatabaseStorageObjektCollection
      *
      */
-    public function getAnsprechpartner($strOrderBy = null)
+    public function getAnsprechpartner($strOrderBy = null): DatabaseStorageObjektCollection
     {
         return AnsprechpartnerUtilities::getGemeindeAnsprechpartner($this->getID(), $strOrderBy);
     }
 
-    public function getOrgeln($strOrderBy = null)
+    public function getOrgeln($strOrderBy = null): DatabaseStorageObjektCollection
     {
         return OrgelUtilities::getGemeindeOrgeln($this->getID(), $strOrderBy);
     }
 
-    public function getLand()
-    {
-        return $this->land;
-    }
-
-    public function getRLand()
-    {
-        return $this->RLand;
-    }
-
-    public function setLand($land)
-    {
-        $this->setChanged(true);
-        $this->land = $land;
-    }
-
-    public function setRLand($RLand)
-    {
-        $this->setChanged(true);
-        $this->RLand = $RLand;
-    }
-
-    public function getKircheAdressId()
+    public function getKircheAdressId(): int
     {
         return $this->iKircheAdressId;
     }
 
-    public function setKircheAdressId($adressId)
+    /**
+     * 
+     * @param int $adressId AdressID der Kirche.
+     * @return void 
+     */
+    public function setKircheAdressId($adressId): void
     {
         if ($this->iKircheAdressId != $adressId) {
             $this->iKircheAdressId = $adressId;
@@ -316,7 +405,7 @@ class Gemeinde extends SimpleDatabaseStorageObjekt
         }
     }
 
-    public function getKircheAdresse()
+    public function getKircheAdresse(): Adresse
     {
         if ($this->iKircheAdress == null) {
             $this->iKircheAdress = new Adresse($this->getKircheAdressId());
@@ -324,12 +413,17 @@ class Gemeinde extends SimpleDatabaseStorageObjekt
         return $this->iKircheAdress;
     }
 
-    public function getRechnungAdressId()
+    public function getRechnungAdressId(): int
     {
         return $this->iRechnungAdressId;
     }
 
-    public function setRechnungAdressId($adressId)
+    /**
+     * 
+     * @param int $adressId AdressID der Rechnungsanschrift.
+     * @return void 
+     */
+    public function setRechnungAdressId($adressId): void
     {
         if ($this->iRechnungAdressId != $adressId) {
             $this->iRechnungAdressId = $adressId;
@@ -337,12 +431,17 @@ class Gemeinde extends SimpleDatabaseStorageObjekt
         }
     }
     
-    public function getKundenNr()
+    public function getKundenNr(): string
     {
         return $this->strKundenNr;
     }
     
-    public function setKundenNr($pKundenNr)
+    /**
+     * 
+     * @param string $pKundenNr Kundennummer der Gemeinde
+     * @return void 
+     */
+    public function setKundenNr($pKundenNr): void
     {
         if ($this->strKundenNr != $pKundenNr) {
             $this->strKundenNr = $pKundenNr;
@@ -354,7 +453,7 @@ class Gemeinde extends SimpleDatabaseStorageObjekt
      *
      * @return Adresse
      */
-    public function getRechnungAdresse()
+    public function getRechnungAdresse(): Adresse
     {
         if ($this->iRechnungAdress == null) {
             $this->iRechnungAdress = new Adresse($this->getRechnungAdressId());

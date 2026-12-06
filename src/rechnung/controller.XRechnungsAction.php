@@ -82,7 +82,11 @@ class XRechnungsAction  implements GetRequestHandler
         $document->setDocumentSellerCommunication('EM', $unsereFirma->getEmail());
         
         // Kaeufer - Kunde
-        $document->setDocumentBuyer($gemeinde->getRGemeinde(), $gemeinde->getKundenNr());
+        if($gemeinde->getRAnschrift() == "" || $gemeinde->getKundenNr() == "" || $gemeindeRechnungsAnschrift == null) {
+            $tpl->replace("RechnungsInhalt", "Keine Rechnungsanschrift/Kdnr für die Gemeinde hinterlegt: " . $gemeinde->getKirche(). ", " . $gemeinde->getKircheAdresse()->getOrt());
+            return $tpl;
+        }
+        $document->setDocumentBuyer($gemeinde->getRAnschrift(), $gemeinde->getKundenNr());
         $document->setDocumentBuyerReference($leitwegId);
         $document->setDocumentBuyerAddress($gemeindeRechnungsAnschrift->getStrasse(), "", "", $gemeindeRechnungsAnschrift->getPlz(), $gemeindeRechnungsAnschrift->getOrt(), $laenderCodeISO_3166_1_Alpha_2);
         // CoPilot sagt, brauchen wir nicht
@@ -90,20 +94,18 @@ class XRechnungsAction  implements GetRequestHandler
         $document->setDocumentBuyerCommunication("EM", $kundeAnsprechpartnerEMail);
 
         // Einleitungstext
-        $document->addDocumentNote($rechnung->getText1());
-        $document->addDocumentNote($rechnung->getText2());
-
-      
+        $document->addDocumentNote($rechnung->getText1() != "" ? $rechnung->getText1() : "Vielen Dank für Ihren Auftrag.");
+        $document->addDocumentNote($rechnung->getText2() != "" ? $rechnung->getText2() : "");      
 
         // Positionen
-      //  $col = RechnungsPositionUtilities::getRechnungsPositionen($rechnung->getID(), $rechnung->getType());
-     //   $iPos = 1;
-    //    foreach ($col as $currentPos) {
-   //         if($currentPos->getText() != "") {
-  //              $document->addNewPosition($iPos ++);
- //               $document->setDocumentPositionNote($currentPos->getText());
-//            }
-//        }
+        //  $col = RechnungsPositionUtilities::getRechnungsPositionen($rechnung->getID(), $rechnung->getType());
+        //   $iPos = 1;
+        //    foreach ($col as $currentPos) {
+        //         if($currentPos->getText() != "") {
+        //              $document->addNewPosition($iPos ++);
+        //               $document->setDocumentPositionNote($currentPos->getText());
+        //            }
+        //        }
         
         // Summen
         $nettobetrag = $rechnung->getNettoBetrag();
@@ -121,7 +123,23 @@ class XRechnungsAction  implements GetRequestHandler
         $document->setDocumentPositionLineSummation($nettobetrag);
 
         // Ausgabe
-        $tpl->replace("RechnungsInhalt", htmlspecialchars($document->getContent(), ENT_QUOTES | ENT_XML1, 'UTF-8'));
-        return $tpl;
+        //$tpl->replace("RechnungsInhalt", htmlspecialchars($document->getContent(), ENT_QUOTES | ENT_XML1, 'UTF-8'));
+        //return $tpl;        
+
+        $standardSortierung = ConstantLoader::getGemeindeListeStandardSortierung();
+        if ($standardSortierung == "ort") {
+            $kircheOderOrt = str_replace("/", "-", ($gemeinde->getKirche() != "" ? $gemeinde->getKirche() : "leer"));
+        } else {
+            $kircheOderOrt = str_replace("/", "-", ($gemeindeRechnungsAnschrift->getOrt() != "" ? $gemeindeRechnungsAnschrift->getOrt() : "leer"));
+        }
+
+        $dateiname = $kircheOderOrt . "-" . $rechnung->getNummer() . ".xml";
+
+        $xml = $document->getContent();
+        header('Content-Type: application/xml; charset=utf-8');
+        header("Content-Disposition: attachment; filename=".$dateiname);
+        header('Content-Length: ' . strlen($xml));
+        echo $xml;
+        return new Template("leer.tpl");
     }
 }

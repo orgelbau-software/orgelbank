@@ -21,7 +21,7 @@ class ConstantLoader
     /**
      * Laedt die Konstanten aus der Datenbank in die Klasse
      */
-    public static function performAutoload()
+    public static function performAutoload(): void
     {
         $oDSOC = OptionValueUtilities::getAutoloadOptions();
         $ht = new HashTable();

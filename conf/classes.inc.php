@@ -189,6 +189,8 @@ include_once ROOTDIR . 'src/rechnung/class.AbschlagRechnungTemplateBuilder.php';
 include_once ROOTDIR . 'src/rechnung/class.EndRechnungOutput.php';
 include_once ROOTDIR . 'src/rechnung/class.EndRechnungTemplateBuilder.php';
 
+include_once ROOTDIR . 'src/rechnung/controller.RechnungsListeAction.php';
+
 include_once ROOTDIR . 'src/core/web/interface.HTMLSelectDescriptor.php';
 include_once ROOTDIR . 'src/core/web/class.HTMLSelect.php';
 include_once ROOTDIR . 'src/core/web/class.HTMLSelectForArray.php';

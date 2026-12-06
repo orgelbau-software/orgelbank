@@ -26,13 +26,24 @@ class RechnungViewUtilities
         return $result;
     }
 
-    public static function getFilteredRechnung($strWhere)
+    /**
+     * Liefert eine Liste von Rechnungen, die den Filterkriterien entsprechen
+     *
+     * @param string $strWhere SQL WHERE-Klausel, die die Filterung der Rechnungen beschreibt
+     * @return DatabaseStorageObjektCollection
+     */
+    public static function getFilteredRechnung($strWhere): DatabaseStorageObjektCollection
     {
         $sql = "SELECT * FROM rechnung_view " . $strWhere;
         return RechnungViewUtilities::queryDB($sql);
     }
 
-    private static function queryDB($sql)
+    /**
+     * 
+     * @param string $sql SQL String.
+     * @return DatabaseStorageObjektCollection 
+     */
+    private static function queryDB($sql): DatabaseStorageObjektCollection
     {
         $oCol = new DatabaseStorageObjektCollection();
         if (($res = DB::getInstance()->SelectQuery($sql)) !== false) {
@@ -48,6 +59,11 @@ class RechnungViewUtilities
                 $tmp->setBruttoBetrag($rs['r_bruttobetrag']);
                 $tmp->setGemeindeID($rs['g_id']);
                 $tmp->setGemeindeName($rs['g_kirche']);
+                if(isset($rs['ad_ort'])) {
+                    $tmp->setGemeindeOrt($rs['ad_ort']);
+                } else {
+                    $tmp->setGemeindeOrt("");
+                }
                 $tmp->setDatum($rs['r_datum']);
                 $tmp->setEingangsDatum($rs['r_eingangsdatum']);
                 $tmp->setEingangsBetrag($rs['r_eingangsbetrag']);

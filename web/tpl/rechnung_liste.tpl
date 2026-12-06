@@ -43,7 +43,7 @@ Es wurden <b><!--AnzahlRechnungen--> Rechnungen</b> im Zeitraum vom <b><!--Zeitr
 		<th><a href="index.php?page=5&do=89&order=rechnungsnr&dir=<!-- Dir -->">RechnungsNr.</a></th>
 		<th>Typ</th>
 		<th><a href="index.php?page=5&do=89&order=datum&dir=<!-- Dir -->">Datum</a></th>
-		<th><a href="index.php?page=5&do=89&order=gemeinde&dir=<!-- Dir -->">Gemeinde</a></th>
+		<th><a href="index.php?page=5&do=89&order=gemeinde&dir=<!-- Dir -->"><!--GemeindeOderOrt--></a></th>
 		<th><a href="index.php?page=5&do=89&order=nettobetrag&dir=<!-- Dir -->">Nettobetrag</a></th>
 		<th><a href="index.php?page=5&do=89&order=bruttobetrag&dir=<!-- Dir -->">Bruttobetrag</a></th>
 		<th colspan="2">Aktionen</th>
