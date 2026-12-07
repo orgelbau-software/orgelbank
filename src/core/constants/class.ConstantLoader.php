@@ -297,21 +297,32 @@ class ConstantLoader
 
     public static function getUrlaubUnteraufgaben(): array
     {
-        
         return explode(",", ConstantLoader::$htValues->getValueOf("zeiterfassung_aufgabe_id_urlaub"));
     }
         
 
-    public static function getKrankProjekte(): array
+    public static function getKrankUnteraufgaben(): array
     {
         return explode(",", ConstantLoader::$htValues->getValueOf("zeiterfassung_aufgabe_id_krank"));
+    }    
+
+    public static function getVerwaltungsAufgaben(): array
+    {
+        $merge = array();
+        $merge = array_merge($merge, ConstantLoader::getUrlaubUnteraufgaben());
+        $merge = array_merge($merge, ConstantLoader::getKrankUnteraufgaben());
+        return $merge;
+    }
+
+    public static function getVerwaltungsProjekteAllgemein(): array
+    {
+        return explode(",", ConstantLoader::$htValues->getValueOf("projekt_verwaltungs_allgemein"));
     }
 
     public static function getVerwaltungsProjekte(): array
     {
         $merge = array();
-        $merge = array_merge($merge, ConstantLoader::getUrlaubUnteraufgaben());
-        $merge = array_merge($merge, ConstantLoader::getKrankProjekte());
+        $merge = array_merge($merge, ConstantLoader::getVerwaltungsProjekteAllgemein());
         return $merge;
     }
 

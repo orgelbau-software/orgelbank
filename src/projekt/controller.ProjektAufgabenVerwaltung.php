@@ -63,7 +63,7 @@ class ProjektAufgabenVerwaltung implements GetRequestHandler, PostRequestHandler
             if ($_POST['form'] == "hauptaufgabe") {
                 // Loeschen nur für Aufgaben > 1, da das die Verwaltungsaufgabe ist
                 if ($_POST['submit'] == "Ja, Aufgabe löschen" && isset($_POST['paid'])) {
-                    if(intval($_POST['paid']) > 1) {
+                    if(!in_array($_POST['paid'], ConstantLoader::getVerwaltungsAufgaben())) {
                         $ProjektAufgabe->loeschen();
                         $ProjektAufgabe->speichern(false);
                         AufgabeUtilities::loescheUnteraufgaben($_POST['paid']);
