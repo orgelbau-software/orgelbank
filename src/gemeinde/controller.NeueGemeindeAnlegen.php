@@ -58,6 +58,7 @@ class NeueGemeindeAnlegen implements GetRequestHandler
         $tplGemeindeDetails->replace("PLZ", "");
         $tplGemeindeDetails->replace("Ort", "");
         $tplGemeindeDetails->replace("RKundenNr", "");
+        $tplGemeindeDetails->replace("LeitwegID", "");
         $tplGemeindeDetails->replace("RKirchenamt", "");
         $tplGemeindeDetails->replace("RGemeinde", "");
         $tplGemeindeDetails->replace("RStrasse", "");
