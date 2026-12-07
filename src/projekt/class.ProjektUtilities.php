@@ -127,7 +127,11 @@ class ProjektUtilities
         $exclude = ConstantLoader::getVerwaltungsProjekte();
         
         foreach ($exclude as $id) {
-            $sql .= " AND proj_id <> " . $id;
+            if($id != "") {
+                $sql .= " AND proj_id <> " . $id;
+            } else {
+                echo "Fehler: VerwaltungsprojektID ist leer. Bitte prüfen Sie die Konstante 'verwaltungsProjekte' in der Datei 'src/core/constants/class.ConstantLoader.php'.";
+            }
         }
         
         if ($where != "") {

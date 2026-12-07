@@ -40,11 +40,15 @@
 					</td>
 				</tr>
 			</table>
-			<h3>Rechnungsanschrift:</h3>
+			<h3>Rechnungsdaten:</h3>
 			<table class="liste txt370">
 				<tr>
 					<th>KundenNr:</th>
 					<td><input type="text" name="rkundennr" id="kundennr2" maxlength="50" value="<!--RKundenNr-->" class="txt270"></td>
+				</tr>
+				<tr>
+					<th>LeitwegID:</th>
+					<td><input type="text" name="leitwegid" id="leitwegid" maxlength="46" value="<!--LeitwegID-->" class="txt270"></td>
 				</tr>
 				<tr>
 					<th>Kirchenamt:</th>

@@ -39,6 +39,12 @@ class Gemeinde extends SimpleDatabaseStorageObjekt
     private $strRGemeinde;
 
     /**
+     * 
+     * @var string XRechnung LeitwegID
+     */
+    private $strLeitwegID;
+
+    /**
      * Bezirk
      * 
      * @var int Bezirk
@@ -107,6 +113,7 @@ class Gemeinde extends SimpleDatabaseStorageObjekt
         
         $ht->add("k_id", $this->getKID());
         $ht->add("g_kundennr", $this->getKundenNr());
+        $ht->add("g_leitwegid", $this->getLeitwegID());
         $ht->add("g_kirche", $this->getKirche());
         $ht->add("g_ranschrift", $this->getRAnschrift());
         $ht->add("g_rgemeinde", $this->getRGemeinde());
@@ -127,6 +134,7 @@ class Gemeinde extends SimpleDatabaseStorageObjekt
         $this->setID($rs['g_id']);
         $this->setKID($rs['k_id']);
         $this->setKundennr($rs['g_kundennr']);
+        $this->setLeitwegID($rs['g_leitwegid']);
         $this->setKirche($rs['g_kirche']);
         $this->setRAnschrift($rs['g_ranschrift']);
         $this->setRGemeinde($rs['g_rgemeinde']);
@@ -160,14 +168,12 @@ class Gemeinde extends SimpleDatabaseStorageObjekt
     {
         if ($this->getKircheAdresse() != null) {
             $this->getKircheAdresse()->speichern(true);
-            $this->setKircheAdressId($this->getKircheAdresse()
-                ->getID());
+            $this->setKircheAdressId($this->getKircheAdresse()->getID());
         }
         
         if ($this->getRechnungAdresse() != null) {
             $this->getRechnungAdresse()->speichern(true);
-            $this->setRechnungAdressId($this->getRechnungAdresse()
-                ->getID());
+            $this->setRechnungAdressId($this->getRechnungAdresse()->getID());
         }
         parent::speichern($objektNachSpeichernNeuLaden);
     }
@@ -205,6 +211,11 @@ class Gemeinde extends SimpleDatabaseStorageObjekt
     public function getRAnschrift(): string|null
     {
         return $this->strRAnschrift;
+    }
+
+    public function getLeitwegID(): string|null
+    {
+        return $this->strLeitwegID;
     }
 
     public function getRGemeinde(): string|null
@@ -313,6 +324,19 @@ class Gemeinde extends SimpleDatabaseStorageObjekt
     {
         if ($this->strRGemeinde != $strRGmeinde) {
             $this->strRGemeinde = $strRGmeinde;
+            $this->setChanged(true);
+        }
+    }
+
+    /**
+     * LeitwegID
+     * @param string $strLeitwegID XRechnung LeitwegID.
+     * @return void 
+     */
+    public function setLeitwegID($strLeitwegID): void
+    {
+        if ($this->strLeitwegID != $strLeitwegID) {
+            $this->strLeitwegID = $strLeitwegID;
             $this->setChanged(true);
         }
     }

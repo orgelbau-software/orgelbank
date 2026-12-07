@@ -87,16 +87,13 @@ class GemeindeDetailsAction implements GetRequestHandler, PostRequestHandler
         $tplGemeindeDetails->replace("Lng", $lng);
         
         $tplGemeindeDetails->replace("RKundenNr", $oGemeinde->getKundenNr());
+        $tplGemeindeDetails->replace("LeitwegID", $oGemeinde->getLeitwegID());
         $tplGemeindeDetails->replace("RKirchenamt", $oGemeinde->getRAnschrift());
         $tplGemeindeDetails->replace("RGemeinde", $oGemeinde->getRGemeinde());
-        $tplGemeindeDetails->replace("RStrasse", $oGemeinde->getRechnungAdresse()
-            ->getStrasse());
-        $tplGemeindeDetails->replace("RHausnummer", $oGemeinde->getRechnungAdresse()
-            ->getHausnummer());
-        $tplGemeindeDetails->replace("RPLZ", $oGemeinde->getRechnungAdresse()
-            ->getPLZ());
-        $tplGemeindeDetails->replace("ROrt", $oGemeinde->getRechnungAdresse()
-            ->getOrt());
+        $tplGemeindeDetails->replace("RStrasse", $oGemeinde->getRechnungAdresse()->getStrasse());
+        $tplGemeindeDetails->replace("RHausnummer", $oGemeinde->getRechnungAdresse()->getHausnummer());
+        $tplGemeindeDetails->replace("RPLZ", $oGemeinde->getRechnungAdresse()->getPLZ());
+        $tplGemeindeDetails->replace("ROrt", $oGemeinde->getRechnungAdresse()->getOrt());
         $tplGemeindeDetails->replace("Bezirk", $oGemeinde->getBID());
         $tplGemeindeDetails->replace("KM", $oGemeinde->getDistanz());
         $tplGemeindeDetails->replace("Fahrzeit", $oGemeinde->getFahrtzeit());
@@ -262,6 +259,7 @@ class GemeindeDetailsAction implements GetRequestHandler, PostRequestHandler
         $oGemeinde->getKircheAdresse()->setLand($_POST['land']);
         
         $oGemeinde->setKundenNr($_POST['rkundennr']);
+        $oGemeinde->setLeitwegID($_POST['leitwegid']);
         $oGemeinde->setRAnschrift($_POST['ranschrift']);
         $oGemeinde->setRGemeinde($_POST['rgemeinde']);
         

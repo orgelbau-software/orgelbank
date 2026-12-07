@@ -46,15 +46,15 @@ class XRechnungsAction  implements GetRequestHandler
 
         $unsereFirma = new Ansprechpartner(1);
         $unsereSteuerNummer = $unsereFirma->getAndere();
-        $unsereUmsatzsteuerIdentifikationsnummer = "DE123456789";
+        $unsereUmsatzsteuerIdentifikationsnummer = ConstantLoader::getRechnungUmsatzsteuerID();
         $unsereSteuerNummer = "123/456/78901";
-        $unsereIBAN = "DE12500105170648489890";
+        $unsereIBAN = ConstantLoader::getRechnungIBAN();
         $unserKontoinhaber = $unsereFirma->getAnzeigeName();
 
         // TODO
         $laenderCodeISO_3166_1_Alpha_2  = "DE";
         $waehrung = "EUR";
-        $leitwegId = "KundeLeitwegID"; // Pro Rechnung oder pro Kunde?
+        $leitwegId = $gemeinde->getLeitwegID();
         $lieferantenNummer = ""; // Leer? Nummer pro Kunde?
         
         $kundeAnsprechpartnerName = "Heinz Mueller";
@@ -68,7 +68,7 @@ class XRechnungsAction  implements GetRequestHandler
 
         // Allgemein Daten
         $document->setDocumentInformation($rechnung->getNummer(), "380", $rechnungsDatum, $waehrung);
-        $document->addDocumentPaymentTerm("Zahlbar innerhalb von 14 Tagen ohne Abzuege.", new DateTime($rechnung->getZieldatum(false)));
+        $document->addDocumentPaymentTerm("Zahlbar innerhalb bis zum angeben Datum ohne Abzuege.", new DateTime($rechnung->getZieldatum(false)));
         $document->addDocumentPaymentMean(58, null, null, null, null, null, $unsereIBAN, $unserKontoinhaber, null, null);
         $document->setDocumentSupplyChainEvent($rechnungsDatum);
 

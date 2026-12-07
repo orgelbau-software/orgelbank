@@ -8,6 +8,10 @@
 class ConstantLoader
 {
 
+    /**
+     * 
+     * @var HashTable
+     */
     private static $htValues;
 
     /**
@@ -303,7 +307,7 @@ class ConstantLoader
         return explode(",", ConstantLoader::$htValues->getValueOf("zeiterfassung_aufgabe_id_krank"));
     }
 
-    public static function getVerwaltungsProjekte()
+    public static function getVerwaltungsProjekte(): array
     {
         $merge = array();
         $merge = array_merge($merge, ConstantLoader::getUrlaubUnteraufgaben());
@@ -531,9 +535,28 @@ class ConstantLoader
          return $retVal;
     }
 
-    public static function getFeiertagAutomatischFrei()
+    public static function getFeiertagAutomatischFrei(): bool
     {
         return ConstantLoader::$htValues->getValueOf("zeiterfassung_feiertag_frei") == "true";
+    }
+
+    
+    /**
+     * 
+     * @return string unsere IBAN fuer Rechnungen.
+     */
+    public static function getRechnungIBAN(): string
+    {
+        return ConstantLoader::$htValues->getValueOf("rechnung_allgemein_iban");
+    }
+
+    /**
+     * 
+     * @return string unsere Umsatzsteuer-ID fuer Rechnungen.
+     */
+    public static function getRechnungUmsatzsteuerID(): string
+    {
+        return ConstantLoader::$htValues->getValueOf("rechnung_allgemein_ustid");
     }
     
 }
