@@ -411,7 +411,7 @@ class Gemeinde extends SimpleDatabaseStorageObjekt
         return OrgelUtilities::getGemeindeOrgeln($this->getID(), $strOrderBy);
     }
 
-    public function getKircheAdressId(): int
+    public function getKircheAdressId(): int|null
     {
         return $this->iKircheAdressId;
     }
