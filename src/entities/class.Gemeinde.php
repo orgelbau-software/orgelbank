@@ -429,7 +429,11 @@ class Gemeinde extends SimpleDatabaseStorageObjekt
         }
     }
 
-    public function getKircheAdresse(): Adresse
+    /**
+     * 
+     * @return Adresse|null Adresse der Kirche. Null wenn bei der Neuanlage noch keine Adresse gesetzt wurde.
+     */
+    public function getKircheAdresse(): Adresse|null
     {
         if ($this->iKircheAdress == null) {
             $this->iKircheAdress = new Adresse($this->getKircheAdressId());
