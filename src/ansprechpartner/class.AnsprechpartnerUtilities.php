@@ -91,12 +91,13 @@ class AnsprechpartnerUtilities
     }
 
     /**
-     *
-     * @param int $gid            
-     * @param string $strOrderBy            
+     * Alle Ansprechpartner der Gemeinde.
+     * 
+     * @param int $gid GemeindeID 
+     * @param string $strOrderBy SQL OrderBy String           
      * @return DatabaseStorageObjektCollection
      */
-    public static function getGemeindeAnsprechpartner($gid, $strOrderBy = null)
+    public static function getGemeindeAnsprechpartner($gid, $strOrderBy = null): DatabaseStorageObjektCollection
     {
         $sql = "SELECT a.*, (a.a_id = g.a_hauptid) as hauptid  FROM ansprechpartner a, gemeindeansprechpartner ga, gemeinde g WHERE ga.a_id = a.a_id AND ga.g_id = g.g_id AND a.a_aktiv = 1 AND ga.g_id = " . $gid . " ";
         if ($strOrderBy != null)
@@ -122,7 +123,7 @@ class AnsprechpartnerUtilities
      * @param string $sql            
      * @return DatabaseStorageObjektCollection
      */
-    private static function queryDB($sql)
+    private static function queryDB($sql): DatabaseStorageObjektCollection
     {
         $oCol = new DatabaseStorageObjektCollection();
         if (($res = DB::getInstance()->SelectQuery($sql)) !== false) {

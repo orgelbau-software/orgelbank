@@ -26,7 +26,13 @@ class WartungUtilities
         $oOrgel->speichern();
     }
 
-    public static function getOrgelWartungen($orgelId, $strOrderBy = "")
+    /**
+     * 
+     * @param int $orgelId OrgelID
+     * @param string $strOrderBy SQL Where-Klausel
+     * @return DatabaseStorageObjektCollection 
+     */
+    public static function getOrgelWartungen($orgelId, $strOrderBy = ""): DatabaseStorageObjektCollection
     {
         $sql = "SELECT * FROM wartung w WHERE o_id = " . $orgelId . " ";
         if ($strOrderBy != "")
@@ -51,7 +57,12 @@ class WartungUtilities
         }
     }
 
-    private static function queryDB($sql)
+    /**
+     * 
+     * @param string $sql 
+     * @return DatabaseStorageObjektCollection 
+     */
+    private static function queryDB($sql): DatabaseStorageObjektCollection
     {
         $oDSOC = new DatabaseStorageObjektCollection();
         if (($res = DB::getInstance()->SelectQuery($sql)) !== false) {

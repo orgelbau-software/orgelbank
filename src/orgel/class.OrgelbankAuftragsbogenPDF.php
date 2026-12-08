@@ -28,7 +28,6 @@ class OrgelbankAuftragsbogenPDF
         $alleAnsprechpartner = AnsprechpartnerUtilities::getGemeindeAnsprechpartner($oGemeinde->getID());
         $alleWartungen = WartungUtilities::getOrgelWartungen($orgel->getID(), " ORDER BY w_datum DESC LIMIT 3");
 
-
         $tpl = new Template("auftragsbogen.tpl");
 
         $cBenutzer = BenutzerUtilities::getBenutzer();
@@ -128,6 +127,28 @@ class OrgelbankAuftragsbogenPDF
             $tplWartungenDS->replace("Luftfeuchte", $luftfeuchte);
             $tplWartungenDS->replace("Tonhoehe", $stimmton);
             $tplWartungenDS->replace("Stimmung", $stimmung);
+
+            if($currentWartung->getMitarbeiterIstStd1() != "") {
+                $anzahlMitarbeiter = 1;
+                $maxStunden = $currentWartung->getMitarbeiterIstStd1();
+                if($currentWartung->getMitarbeiterIstStd2() != "" && $currentWartung->getMitarbeiterIstStd2() != "0.00") {
+                    $anzahlMitarbeiter = 2;
+                    $currentWartung->getMitarbeiterIstStd2() > $maxStunden ? $maxStunden = $currentWartung->getMitarbeiterIstStd2() : "";
+                    if($currentWartung->getMitarbeiterIstStd3() != "" && $currentWartung->getMitarbeiterIstStd3() != "0.00") {
+                        $anzahlMitarbeiter = 3;
+                        $currentWartung->getMitarbeiterIstStd3() > $maxStunden ? $maxStunden = $currentWartung->getMitarbeiterIstStd3() : "";
+                    }
+                }
+                if($anzahlMitarbeiter > 1) {
+                    $stundenText = $maxStunden." Std. x ".$anzahlMitarbeiter." MA";
+                } else {
+                    $stundenText = $maxStunden." Std.";
+                }
+            } else {
+                $stundenText = "keine Stundenangabe";
+            }
+
+            $tplWartungenDS->replace("Stunden", $stundenText);
             $tplWartungenDS->next();
         }
         $tpl->replace("WartungsListe", $tplWartungenDS->getOutput());

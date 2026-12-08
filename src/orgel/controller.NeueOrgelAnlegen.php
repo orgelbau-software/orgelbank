@@ -80,7 +80,7 @@ class NeueOrgelAnlegen implements GetRequestHandler
         // Kosten Haupt und Teilstimmung
         $tplOrgelDetails->replace("KostenHauptstimmung", "");
         $tplOrgelDetails->replace("KostenTeilstimmung", "");
-        $tplOrgelDetails->replace("Stimmton", "");
+        $tplOrgelDetails->replace("Stimmton", "440.5");
         $tplOrgelDetails->replace("Temperatur", "18");
         $tplOrgelDetails->replace("Kirchenschluessel", "Nein");
         $tplOrgelDetails->replace("Orgamat", "Nein");

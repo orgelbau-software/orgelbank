@@ -1,5 +1,10 @@
 <?php
 
+/**
+ * Klasse zum Speichern der Wartungsdaten.
+ * 
+ * @package 
+ */
 class Wartung extends SimpleDatabaseStorageObjekt
 {
 

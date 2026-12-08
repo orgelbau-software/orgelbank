@@ -162,7 +162,7 @@
 				<td class="tdLabel">Stimmung nach:</td>
 				<td><input type="text" name="stimmung" maxlength="50" class="width110" value="<!--StimmungNach-->"></td>
 				<td class="tdLabel">Temperatur:</td>
-				<td><input type="number" name="stimmton" maxlength="50" class="width90" value="<!--Temperatur-->"  min="0" max="1000" step="0.1"> °C</td>
+				<td><input type="number" name="temperatur" maxlength="50" class="width90" value="<!--Temperatur-->"  min="0" max="1000" step="0.1"> °C</td>
 			</tr>
             <tr>
 				<td class="tdLabel">Hauptstimmung:</td>
