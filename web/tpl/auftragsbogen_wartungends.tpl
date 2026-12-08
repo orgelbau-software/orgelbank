@@ -5,4 +5,5 @@
     <td><!--Luftfeuchte--></td>
     <td><!--Stimmton--></td>
     <td><!--Stimmung--></td>
+    <td><!--Stunden--></td>
 </tr>

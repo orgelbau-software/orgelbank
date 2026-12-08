@@ -142,7 +142,7 @@
     <tr>
         <th>Register:</th>
         <td><!--AnzahlManuale--></td>
-        <th>Tonumfang HW:</th>
+        <th>Tonumfang:</th>
         <td><!--Tonumfang--></td>
         <th>Pedal:</th>
         <td><!--Pedal--></td> 
@@ -161,6 +161,23 @@
         <th>Registertraktur:</th>
         <td><!--Registertraktur--></td>
     </tr>
+
+    <tr>
+        <th>Winddrücke:</th>
+        <th>I:</th>
+        <td><!--WinddruckManual1--></td>
+        <th>II:</th>
+        <td><!--WinddruckManual2--></td>
+        <th>III:</th>
+        <td><!--WinddruckManual3--></td>
+        <th>IV:</th>
+        <td><!--WinddruckManual4--></td>
+        <th>V:</th>
+        <td><!--WinddruckManual5--></td>
+        <th>Pedal:</th>
+        <td><!--WinddruckPedal--></td>
+    </tr>
+    
     <tr>
         <th>Pflegevertrag:</th>
         <td><!--Pflegevertrag--></td>
@@ -176,24 +193,6 @@
         <td><!--Orgamat--></td>
         <th></th>
         <td></td> 
-    </tr>
-</table>
-
-<table class="orgeldetails">
-    <tr>
-        <th>Winddrücke:</th>
-        <th>I:</th>
-        <td><!--WinddruckManual1--></td>
-        <th>II:</th>
-        <td><!--WinddruckManual2--></td>
-        <th>III:</th>
-        <td><!--WinddruckManual3--></td>
-        <th>IV:</th>
-        <td><!--WinddruckManual4--></td>
-        <th>V:</th>
-        <td><!--WinddruckManual5--></td>
-        <th>Pedal:</th>
-        <td><!--WinddruckPedal--></td>
     </tr>
 </table>
 

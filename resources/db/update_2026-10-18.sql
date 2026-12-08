@@ -27,3 +27,5 @@ ALTER TABLE `projekt_aufgabe` CHANGE `pa_createdate` `pa_createdate` DATETIME NO
 
 INSERT INTO `option_meta` (`option_id`, `option_modul`, `option_name`, `option_value`, `option_autoload`, `option_comment`, `option_editable`, `option_lastchange`, `option_createdate`) VALUES (NULL, 'Zeiterfassung', 'zeiterfassung_aufgabe_id_urlaub', '2', '1', 'Interne ID für Urlaubs Aufgabe', '', '2026-11-01 21:27:02.000000', '2026-11-01 21:27:02.000000');
 INSERT INTO `option_meta` (`option_id`, `option_modul`, `option_name`, `option_value`, `option_autoload`, `option_comment`, `option_editable`, `option_lastchange`, `option_createdate`) VALUES (NULL, 'Zeiterfassung', 'zeiterfassung_aufgabe_id_krank', '3', '1', 'Interne ID für Krank Aufgabe', '', '2026-11-01 21:27:02.000000', '2026-11-01 21:27:02.000000');
+
+ALTER TABLE `orgel` ADD `o_temperatur` VARCHAR(10) NULL AFTER `o_stimmton`;

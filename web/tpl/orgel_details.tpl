@@ -164,20 +164,20 @@
 			<tr>
 				<td class="tdLabel">Register:</td>
 				<td><input type="number" name="registeranzahl" id="registeranzahl" value="<!--Register-->" min="0" max="100" step="1" class="int50"/></td>
-				<td class="tdLabel">Stimmung nach:</td>
-				<td><input type="text" name="stimmung" maxlength="50" class="width110" value="<!--StimmungNach-->"></td>
+				<td class="tdLabel">Stimmtonh&ouml;he:</td>
+				<td><input type="number" name="stimmton" maxlength="50" class="width80" value="<!--Stimmton-->"  min="0" max="1000" step="0.1"> Hz</td>
 			</tr>
 			<tr>
-				<td class="tdLabel">&nbsp;</td>
-				<td>&nbsp;</td>
-				<td class="tdLabel">Stimmton:</td>
-				<td><input type="number" name="stimmton" maxlength="50" class="width110" value="<!--Stimmton-->"  min="0" max="1000" step="0.1"></td>
+				<td class="tdLabel">Stimmung nach:</td>
+				<td><input type="text" name="stimmung" maxlength="50" class="width110" value="<!--StimmungNach-->"</td>
+				<td class="tdLabel">Temperatur</td>
+				<td><input type="text" name="temperatur" maxlength="50" class="width80" value="<!--Temperatur-->" min="0" max="30" step="0.1"> °C</td>
 			</tr>
             <tr>
 				<td class="tdLabel">Hauptstimmung:</td>
 				<td><input type="text" min="1" step="any"  name="kostenhauptstimmung" maxlength="50" class="width80" value="<!--KostenHauptstimmung-->"> &euro;</td>
 				<td class="tdLabel">Nebenstimmung:</td>
-				<td><input type="text" min="1" step="any" name="kostenteilstimmung" maxlength="50" class="width90" value="<!--KostenTeilstimmung-->">  &euro;</td>
+				<td><input type="text" min="1" step="any" name="kostenteilstimmung" maxlength="50" class="width80" value="<!--KostenTeilstimmung-->">  &euro;</td>
 			</tr>
 			<tr>
 				<td class="tdLabel" colspan="4">Notwendige Maßnahmen:</td>

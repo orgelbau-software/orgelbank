@@ -96,6 +96,7 @@ class Orgel extends SimpleDatabaseStorageObjekt
     private $intervallHauptstimmung;
     
     private $stimmton;
+
     private $temperatur;
 
     private $register;
@@ -148,6 +149,7 @@ class Orgel extends SimpleDatabaseStorageObjekt
         $ht->add("o_pedal", $this->getPedal());
         $ht->add("o_stimmung", $this->getStimmung());
         $ht->add("o_stimmton", $this->getStimmton());
+        $ht->add("o_temperatur", $this->getTemperatur());
         $ht->add("o_aktiv", $this->getAktiv());
         $ht->add("o_anzahlregister", $this->getRegisterAnzahl());
         $ht->add("g_id", $this->getGemeindeId());
@@ -201,6 +203,7 @@ class Orgel extends SimpleDatabaseStorageObjekt
         $this->setGroesseM6($rs['o_m6groesse']);
         $this->setStimmung($rs['o_stimmung']);
         $this->setStimmton($rs['o_stimmton']);
+        $this->setTemperatur($rs['o_temperatur']);
         $this->setAktiv($rs['o_aktiv']);
         $this->setRegisterAnzahl($rs['o_anzahlregister']);
         $this->setLetztePflege($rs['o_letztepflege']);
@@ -211,7 +214,7 @@ class Orgel extends SimpleDatabaseStorageObjekt
         $this->setOrgamat($rs['o_orgamat']);
         $this->setKirchenschluessel($rs['o_kirchenschluessel']);
         
-        $this->isPersistent(true);
+        $this->setPersistent(true);
     }
 
     public function loeschen()
@@ -611,7 +614,7 @@ class Orgel extends SimpleDatabaseStorageObjekt
         $this->stimmton = $stimmton;
     }
 
-    public function setTemperatur($temperatur)
+    public function setTemperatur($temperatur): void
     {
         if ($this->temperatur != $temperatur) {
             $this->temperatur = $temperatur;
@@ -838,4 +841,10 @@ class Orgel extends SimpleDatabaseStorageObjekt
             $this->setChanged(true);
         }
     }
+
+    public function getTemperatur(): string|null
+    {
+        return $this->temperatur;
+    }
+    
 }

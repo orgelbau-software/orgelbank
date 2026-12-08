@@ -105,6 +105,7 @@ class OrgelDetailsAction implements GetRequestHandler, PostRequestHandler
         $tplOrgelDetails->replace("NotwendigeMassnahmen", $oOrgel->getMassnahmen());
         $tplOrgelDetails->replace("Hauptstimmung", $oOrgel->getHauptstimmung());
         $tplOrgelDetails->replace("StimmungNach", $oOrgel->getStimmung());
+        $tplOrgelDetails->replace("Temperatur", $oOrgel->getTemperatur());
         $tplOrgelDetails->replace("Stimmton", $oOrgel->getStimmton());
         $tplOrgelDetails->replace("Register", $oOrgel->getRegisterAnzahl());
         $tplOrgelDetails->replace("Anmerkung", ($oOrgel->getAnmerkung() == "" ? "" : stripslashes($oOrgel->getAnmerkung())));
@@ -372,6 +373,8 @@ class OrgelDetailsAction implements GetRequestHandler, PostRequestHandler
         $oOrgel->setRegistertrakturID($_POST['registertraktur']);
         $oOrgel->setStimmung($_POST['stimmung']);
         $oOrgel->setStimmton($_POST['stimmton']);
+        $oOrgel->setTemperatur($_POST['temperatur']);
+    
         $oOrgel->setAnmerkung($_POST['anmerkung']);
         $oOrgel->setPflegevertrag($_POST['pflegevertrag']);
         

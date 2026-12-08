@@ -81,6 +81,9 @@ class NeueOrgelAnlegen implements GetRequestHandler
         $tplOrgelDetails->replace("KostenHauptstimmung", "");
         $tplOrgelDetails->replace("KostenTeilstimmung", "");
         $tplOrgelDetails->replace("Stimmton", "");
+        $tplOrgelDetails->replace("Temperatur", "18");
+        $tplOrgelDetails->replace("Kirchenschluessel", "Nein");
+        $tplOrgelDetails->replace("Orgamat", "Nein");
         $tplOrgelDetails->replace("OID", "");
         
         $htmlIntervalHauptstimmung = new HTMLSelectForArray(Constant::getIntervallHauptstimmung());

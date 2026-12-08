@@ -125,7 +125,7 @@
 				</td>
 			</tr>
 			<tr>
-				<td class="tdLabel">Kircheschlüssel:</td>
+				<td class="tdLabel">Kirchenschlüssel:</td>
 				<td>
 					<input type="text" name="kirchenschluessel" list="kirchenschluessel" class="width110" value="<!--Kirchenschluessel-->">
 					<datalist id="kirchenschluessel">
@@ -155,14 +155,14 @@
 			<tr>
 				<td class="tdLabel">&nbsp;</td>
 				<td>&nbsp;</td>
-				<td class="tdLabel">Stimmung nach:</td>
-				<td><input type="text" name="stimmung" maxlength="50" class="width110" value="<!--StimmungNach-->"></td>
+				<td class="tdLabel">Stimmton:</td>
+				<td><input type="number" name="stimmton" maxlength="50" class="width90" value="<!--Stimmton-->"  min="0" max="1000" step="0.1"> Hz</td>
 			</tr>
 			<tr>
-				<td class="tdLabel">&nbsp;</td>
-				<td>&nbsp;</td>
-				<td class="tdLabel">Stimmton:</td>
-				<td><input type="number" name="stimmton" maxlength="50" class="width110" value="<!--Stimmton-->"  min="0" max="1000" step="0.1"></td>
+				<td class="tdLabel">Stimmung nach:</td>
+				<td><input type="text" name="stimmung" maxlength="50" class="width110" value="<!--StimmungNach-->"></td>
+				<td class="tdLabel">Temperatur:</td>
+				<td><input type="number" name="stimmton" maxlength="50" class="width90" value="<!--Temperatur-->"  min="0" max="1000" step="0.1"> °C</td>
 			</tr>
             <tr>
 				<td class="tdLabel">Hauptstimmung:</td>
