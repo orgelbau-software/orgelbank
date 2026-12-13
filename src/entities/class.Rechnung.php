@@ -101,7 +101,7 @@ abstract class Rechnung extends SimpleDatabaseStorageObjekt
         $ht->add($this->tablePrefix . "eingangsdatum", $this->getEingangsDatum());
         $ht->add($this->tablePrefix . "eingangsbetrag", $this->getEingangsBetrag());
         $ht->add($this->tablePrefix . "eingangsanmerkung", $this->getEingangsAnmerkung());
-        $ht->add($this->tablePrefix . "kaeuferreferenz", $this->getKaeuferReference());
+        $ht->add($this->tablePrefix . "kaeuferreferenz", $this->getKaeuferReferenz());
         return $ht;
     }
 
@@ -120,7 +120,7 @@ abstract class Rechnung extends SimpleDatabaseStorageObjekt
         $this->setEingangsBetrag($rs[$this->tablePrefix . "eingangsbetrag"]);
         $this->setEingangsDatum($rs[$this->tablePrefix . "eingangsdatum"]);
         $this->setEingangsAnmerkung($rs[$this->tablePrefix . "eingangsanmerkung"]);
-        $this->setKaeuferReference($rs[$this->tablePrefix . "kaeuferreferenz"]);
+        $this->setKaeuferReferenz($rs[$this->tablePrefix . "kaeuferreferenz"]);
     }
 
     /**
@@ -248,7 +248,7 @@ abstract class Rechnung extends SimpleDatabaseStorageObjekt
      */
     public function setZieldatum($datum): void
     {
-        if($datum != "") {
+        if($datum != "" && $datum != "0000-00-00") {
             $datum = date("Y-m-d", strtotime($datum));
         }
         $this->zieldatum = $datum;
@@ -349,12 +349,16 @@ abstract class Rechnung extends SimpleDatabaseStorageObjekt
         $this->eingangsAnmerkung = $eingangsAnmerkung;
     }
 
-    public function getKaeuferReference(): string|null
+    /**
+     * E-Rechnung Kaeufer/Buyer Referenz
+     * @return string|null 
+     */
+    public function getKaeuferReferenz(): string|null
     {
         return $this->kaeuferReferenz;
     }
 
-    public function setKaeuferReference(string|null $kaeuferReferenz): void
+    public function setKaeuferReferenz(string|null $kaeuferReferenz): void
     {
         $this->kaeuferReferenz = $kaeuferReferenz;
     }

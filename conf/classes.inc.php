@@ -178,6 +178,15 @@ include_once ROOTDIR . 'src/rechnung/class.RechnungsListeRequestHandler.php';
 include_once ROOTDIR . 'src/rechnung/controller.XRechnungsAction.php';
 include_once ROOTDIR . 'src/rechnung/controller.PflegeRechnungEingabeAction.php';
 include_once ROOTDIR . 'src/rechnung/controller.PflegeRechnungErstellenAction.php';
+include_once ROOTDIR . 'src/rechnung/controller.StundenRechnungEingabeAction.php';
+include_once ROOTDIR . 'src/rechnung/controller.StundenRechnungErstellenAction.php';
+include_once ROOTDIR . 'src/rechnung/controller.EndRechnungEingabeAction.php';
+include_once ROOTDIR . 'src/rechnung/controller.EndRechnungErstellenAction.php';
+include_once ROOTDIR . 'src/rechnung/controller.AbschlagsRechnungEingabeAction.php';
+include_once ROOTDIR . 'src/rechnung/controller.AbschlagsRechnungErstellenAction.php';
+include_once ROOTDIR . 'src/rechnung/controller.RechnungVerbuchenAction.php';
+include_once ROOTDIR . 'src/rechnung/controller.RechnungLoeschenAction.php';
+include_once ROOTDIR . 'src/rechnung/controller.RechnungReadOnlyRechnungAction.php';
 
 include_once ROOTDIR . 'src/rechnung/class.RechnungOutput.php';
 include_once ROOTDIR . 'src/rechnung/class.RechnungTemplateBuilder.php';

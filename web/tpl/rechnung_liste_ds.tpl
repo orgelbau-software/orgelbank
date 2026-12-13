@@ -13,7 +13,7 @@
 	<td class="<!--CSS-->">
 		<a href="index.php?page=5&do=90&typid=<!--TypID-->&id=<!--RID-->" title="Details anzeigen">
 			<img style="border: 0px solid black;" src="web/images/icons/document_a4_locked.png" /></a>
-		<a href="src/rechnung/rechnungen.php?action=xrechnung&id=<!--RID-->" title="XRechnung herunterladen" target="">
+		<a href="src/rechnung/rechnungen.php?action=xrechnung&typid=<!--TypID-->&id=<!--RID-->" title="XRechnung herunterladen" target="">
 			<img style="border: 0px solid black;" src="web/images/icons/document_letter_marked.png" /></a>
 		<a href="index.php?page=5&do=91&typid=<!--TypID-->&id=<!--RID-->" title="Rechnung l&ouml;schen">
 			<img style="border: 0px solid black;" src="web/images/icons/document_a4_remove.png" /></a>

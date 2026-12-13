@@ -51,6 +51,7 @@ class PflegeRechnungErstellenAction  implements GetRequestHandler, PostRequestHa
         } else {
             $oRechnung->setZieldatum($_POST['zahlungsziel']);
         }
+        $oRechnung->setKaeuferReferenz($_POST['kaeuferreferenz']);
         $oRechnung->setNummer($_POST['rechnungsnummer']);
         $oRechnung->setText1($_POST['bemerkung1']);
         $oRechnung->setText2($_POST['bemerkung2']);

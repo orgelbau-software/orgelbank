@@ -17,12 +17,37 @@ class XRechnungsAction  implements GetRequestHandler
      */
     private $iRechnungsID;
 
+    /**
+     * 
+     * @var mixed
+     */
+    private $iRechnungsTypID;
+
+    /**
+     * 
+     * @var mixed
+     */
+    private $htmlStatus = null;
+
     public function __construct() {}
 
 
     public function validateGetRequest(): bool
     {
-        // return isset($_GET['gid']);
+        if(! isset($_GET['id']) || intval($_GET['id']) <= 0) {
+            $this->htmlStatus = new HTMLStatus("Keine Rechnungs-ID übergeben.", HTMLStatus::$STATUS_ERROR, false);
+            //$tplStatus->anzeigen();
+            return false;
+        }
+
+        if(! isset($_GET['typid']) || intval($_GET['typid']) <= 0) {
+            $this->htmlStatus = new HTMLStatus("Keine Rechnungs-ID übergeben.", HTMLStatus::$STATUS_ERROR, false);
+            //$tplStatus->anzeigen();
+            return false;
+        }
+
+        $this->iRechnungsTypID = intval($_GET['typid']);
+
         return true;
     }
 
@@ -42,7 +67,14 @@ class XRechnungsAction  implements GetRequestHandler
     {
         $tpl = new Template("rechnung_xrechnung_anzeige.tpl");
 
-        $rechnung = new PflegeRechnung($this->iRechnungsID);
+        if($this->iRechnungsTypID == PflegeRechnung::$TYPE_ID) {
+            $rechnung = new PflegeRechnung($this->iRechnungsID);
+        } else if($this->iRechnungsTypID == StundenRechnung::$TYPE_ID) {
+            $rechnung = new StundenRechnung($this->iRechnungsID);
+        } else {
+           die("Nicht unterstützter Rechnungs-Typ: " . $this->iRechnungsTypID);
+        }
+
         $rechnungsDatum = DateTime::createFromFormat("d.m.Y", $rechnung->getDatum(true));
         $gemeinde = new Gemeinde($rechnung->getGemeindeID());
         $gemeindeRechnungsAnschrift = $gemeinde->getRechnungAdresse();
@@ -68,18 +100,22 @@ class XRechnungsAction  implements GetRequestHandler
         $leitwegId = $gemeinde->getLeitwegID();
         $lieferantenNummer = ""; // Leer? Nummer pro Kunde?
         
-        $kundeAnsprechpartnerName = "Heinz Mueller";
-        $kundeAnsprechpartnerEMail ="heinz.mueller@kirche.com";
-        $kundeAnsprechpartnerAbteilung = "Buchhaltung"; // Eingeben?
-        $kundeAnsprechpartnerTelefon = "0173/7556922";
-        $kundeAnsprechpartnerFax = "0190/1990";
+        //$kundeAnsprechpartnerName = "Heinz Mueller";
+        $kundeAnsprechpartnerEMail = $gemeinde->getRechnungsEmail();
+        $kundeAnsprechpartnerAbteilung = $gemeinde->getRechnungsAbteilung();
+        //$kundeAnsprechpartnerTelefon = "0173/7556922";
+        //$kundeAnsprechpartnerFax = "0190/1990";
         
         
         $document = ZugferdDocumentBuilder::createNew(ZugferdProfiles::PROFILE_XRECHNUNG_3);
 
         // Allgemein Daten
+        if($rechnung->getZieldatum(false) != "0000-00-00") {
+            $zahlungsZielDatum = new DateTime($rechnung->getZieldatum(false));
+            $document->addDocumentPaymentTerm("Zahlbar bis zum angeben Datum ohne Abzuege.", $zahlungsZielDatum);
+        }
+        
         $document->setDocumentInformation($rechnung->getNummer(), "380", $rechnungsDatum, $waehrung);
-        $document->addDocumentPaymentTerm("Zahlbar bis zum angeben Datum ohne Abzuege.", new DateTime($rechnung->getZieldatum(false)));
         $document->addDocumentPaymentMean(58, null, null, null, null, null, $unsereIBAN, $unserKontoinhaber, null, null);
         $document->setDocumentSupplyChainEvent($rechnungsDatum);
 
@@ -98,15 +134,17 @@ class XRechnungsAction  implements GetRequestHandler
             return $tpl;
         }
         $document->setDocumentBuyer($gemeinde->getRAnschrift(), $gemeinde->getKundenNr());
-        if($rechnung->getKaeuferReference() == "") {
+        if($rechnung->getKaeuferReferenz() == "") {
             die("keine Käuferreferenz für die Rechnung hinterlegt. Bitte in der Rechnung die Käuferreferenz eintragen.");
         }
-        $document->setDocumentBuyerReference($rechnung->getKaeuferReference());
+        $document->setDocumentBuyerReference($rechnung->getKaeuferReferenz());
         
         $document->setDocumentBuyerAddress($gemeindeRechnungsAnschrift->getStrasse(), "", "", $gemeindeRechnungsAnschrift->getPlz(), $gemeindeRechnungsAnschrift->getOrt(), $laenderCodeISO_3166_1_Alpha_2);
         // CoPilot sagt, brauchen wir nicht
         //$document->setDocumentBuyerContact($kundeAnsprechpartnerName, $kundeAnsprechpartnerAbteilung, $kundeAnsprechpartnerTelefon, $kundeAnsprechpartnerFax, $kundeAnsprechpartnerEMail);
-        $document->setDocumentBuyerCommunication("EM", $kundeAnsprechpartnerEMail);
+        if($kundeAnsprechpartnerEMail != "") {
+            $document->setDocumentBuyerCommunication("EM", $kundeAnsprechpartnerEMail);
+        }
 
         // Einleitungstext
         $document->addDocumentNote($rechnung->getText1() != "" ? $rechnung->getText1() : "Vielen Dank für Ihren Auftrag.");

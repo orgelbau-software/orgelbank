@@ -17,6 +17,12 @@
 				<td><input <!--disableForm--> type="text" name="rechnungsnummer" value="<!--Rechnungsnummer-->/<!--Rechnungsjahr-->" size="8"/></td>
 			</tr>
 			<tr>
+				<td class="tdbez">Referenz:</td>
+				<td colspan="5">
+					<input <!--disableForm--> type="text" id="kaeuferreferenz" name="kaeuferreferenz" value="<!--KaeuferReferenz-->" size="20"/>
+				</td>
+			</tr>
+			<tr>
 				<td class="tdbez">Einleitungstext:</td>
 				<td colspan="5">
 					<input id="bem1" style="border: 0px" type="radio" value="2" name="text" onclick="rechnungEinleitung('auftrag', 'bemerkung1')" <!--disableForm--> />

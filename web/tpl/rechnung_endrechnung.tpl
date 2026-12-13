@@ -19,6 +19,12 @@
 				<td><input <!--disableForm--> type="text" name="rechnungsnummer" value="<!--Rechnungsnummer-->/<!--Rechnungsjahr-->" size="8"/></td>
 			</tr>
 			<tr>
+				<td class="tdbez">Referenz:</td>
+				<td colspan="5">
+					<input <!--disableForm--> type="text" id="kaeuferreferenz" name="kaeuferreferenz" value="<!--KaeuferReferenz-->" size="20"/>
+				</td>
+			</tr>
+			<tr>
 				<td class="tdbez">Titel:</td>
 				<td colspan="5"><input <!--disableForm--> type="text" name="titel" value="" class="txt500"/></td>
 			</tr>

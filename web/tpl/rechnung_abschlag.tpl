@@ -31,6 +31,12 @@
 				<td><input <!--disableForm--> type="text" name="rechnungsnummer" value="<!--Rechnungsnummer-->/<!--Rechnungsjahr-->" size="8"/></td>
 			</tr>
 			<tr>
+				<td class="tdbez">Referenz:</td>
+				<td colspan="5">
+					<input <!--disableForm--> type="text" id="kaeuferreferenz" name="kaeuferreferenz" value="<!--KaeuferReferenz-->" size="20"/>
+				</td>
+			</tr>
+			<tr>
 				<td class="tdbez">Nummer:</td>
 				<td colspan="5">
 					<select name="anr" id="jsAbschlagNr">
