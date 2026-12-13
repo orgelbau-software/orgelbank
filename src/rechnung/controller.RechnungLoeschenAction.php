@@ -88,11 +88,13 @@ class RechnungLoeschenAction implements GetRequestHandler, PostRequestHandler, P
     }
 
     #[Override]
-    public function executeGet(): void
+    public function executeGet()    
     {
         // Nothing to do
         $tpl = new Template("rechnung_loeschen_dialog.tpl");
         $tpl->replace("RID", $_GET['id']);
         $tpl->replace("TypID", $_GET['typid']);
+
+        return $tpl;
     }
 }

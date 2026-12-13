@@ -50,6 +50,14 @@ class RechnungReadOnlyRechnungAction  implements GetRequestHandler {
                 $o->getTemplate()->replace("Pflegebetrag", $oRechnung->getPflegekosten(false));
                 $o->getTemplate()->replace("MwSt", $oRechnung->getMwSt(false));
                 $o->getTemplate()->replace("BruttoBetrag", $oRechnung->getBruttoBetrag(false));
+
+                $o->getTemplate()->replace("Rechnungsdatum", $oRechnung->getDatum(false));
+                $o->getTemplate()->replace("KaeuferReferenz", $oRechnung->getKaeuferReferenz());
+                if($oRechnung->getZieldatum(false) != "0000-00-00" && $oRechnung->getZieldatum(false) != "1970-01-01") {
+                    $o->getTemplate()->replace("Zahlungsziel", $oRechnung->getZieldatum(false));
+                } else {
+                    $o->getTemplate()->replace("Zahlungsziel", "");
+                }
                 
                 $oLetzteRechnung = PflegeRechnungUtilities::getLetztePflegeRechnungVor($oRechnung->getGemeindeID(), $oRechnung->getDatum());
                 if ($oLetzteRechnung == null) {
@@ -74,13 +82,22 @@ class RechnungReadOnlyRechnungAction  implements GetRequestHandler {
                 
                 $o->getTemplate()->replace("AzubiStd", $oRechnung->getAzubiStd());
                 $o->getTemplate()->replace("GeselleStd", $oRechnung->getGeselleStd());
-                $o->getTemplate()->replace("GeselleLohn", $oRechnung->getGeselleLohn(true));
-                $o->getTemplate()->replace("AzubiLohn", $oRechnung->getAzubiLohn(true));
-                $o->getTemplate()->replace("Material", $oRechnung->getMaterial(true));
-                $o->getTemplate()->replace("Fahrtkosten", $oRechnung->getFahrtkosten(true));
+                $o->getTemplate()->replace("GeselleLohn", $oRechnung->getGeselleLohn(false));
+                $o->getTemplate()->replace("AzubiLohn", $oRechnung->getAzubiLohn(false));
+                $o->getTemplate()->replace("Material", $oRechnung->getMaterial(false));
+                $o->getTemplate()->replace("Fahrtkosten", $oRechnung->getFahrtkosten(false));
                 $o->getTemplate()->replace("SummeAzubi", Rechnung::toWaehrung($oRechnung->getAzubiStd() * $oRechnung->getAzubiLohn()));
                 $o->getTemplate()->replace("SummeGeselle", Rechnung::toWaehrung($oRechnung->getGeselleStd() * $oRechnung->getGeselleLohn()));
-                $o->getTemplate()->replace("Betrag", $oRechnung->getNettoBetrag(true));
+                $o->getTemplate()->replace("Betrag", $oRechnung->getNettoBetrag(false));
+
+                $o->getTemplate()->replace("Rechnungsdatum", $oRechnung->getDatum(false));
+                $o->getTemplate()->replace("KaeuferReferenz", $oRechnung->getKaeuferReferenz());
+                if($oRechnung->getZieldatum(false) != "0000-00-00" && $oRechnung->getZieldatum(false) != "1970-01-01") {
+                    $o->getTemplate()->replace("Zahlungsziel", $oRechnung->getZieldatum(false));
+                } else {
+                    $o->getTemplate()->replace("Zahlungsziel", "");
+                }
+
                 break;
             case 3:
                 $tplRechnung = new Template("rechnung_abschlag.tpl");
