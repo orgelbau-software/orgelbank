@@ -9,7 +9,7 @@ class ProjektAufgabenVerwaltung implements GetRequestHandler, PostRequestHandler
      *
      * @return bool
      */
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         return true;
     }
@@ -30,7 +30,7 @@ class ProjektAufgabenVerwaltung implements GetRequestHandler, PostRequestHandler
      * {@inheritdoc}
      *
      */
-    public function prepareGet()
+    public function prepareGet(): void
     {
         return;
     }
@@ -265,7 +265,7 @@ class ProjektAufgabenVerwaltung implements GetRequestHandler, PostRequestHandler
      * {@inheritDoc}
      * @see PostRequestHandler::preparePost()
      */
-    public function preparePost()
+    public function preparePost(): void
     {
         return; 
     }

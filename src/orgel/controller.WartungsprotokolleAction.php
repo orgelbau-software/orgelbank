@@ -3,7 +3,7 @@
 class WartungsprotokolleAction implements PostRequestHandler, GetRequestHandler
 {
 
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         return true;
     }
@@ -25,7 +25,7 @@ class WartungsprotokolleAction implements PostRequestHandler, GetRequestHandler
      *
      * @see GetRequestHandler::prepareGet()
      */
-    public function prepareGet()
+    public function prepareGet(): void
     {
         // TODO Auto-generated method stub
     }
@@ -47,7 +47,7 @@ class WartungsprotokolleAction implements PostRequestHandler, GetRequestHandler
      *
      * @see PostRequestHandler::preparePost()
      */
-    public function preparePost()
+    public function preparePost(): void
     {
         // TODO Auto-generated method stub
     }

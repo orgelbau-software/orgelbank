@@ -15,7 +15,7 @@ class UrlaubsVerwaltungAction implements GetRequestHandler, PostRequestHandler, 
      *
      * @see GetRequestHandler::validateGetRequest()
      */
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         global $webUser;
         if (! $webUser->isAdmin()) {
@@ -43,7 +43,7 @@ class UrlaubsVerwaltungAction implements GetRequestHandler, PostRequestHandler, 
      *
      * @see GetRequestHandler::prepareGet()
      */
-    public function prepareGet()
+    public function prepareGet(): void
     {
         if (isset($_GET['benutzerId'])) {
             $this->benutzerId = intval($_GET['benutzerId']);
@@ -176,7 +176,7 @@ class UrlaubsVerwaltungAction implements GetRequestHandler, PostRequestHandler, 
      *
      * @see PostRequestHandler::preparePost()
      */
-    public function preparePost()
+    public function preparePost(): void
     {
         if (isset($_POST['benutzerId'])) {
             $this->benutzerId = intval($_POST['benutzerId']);
@@ -225,7 +225,7 @@ class UrlaubsVerwaltungAction implements GetRequestHandler, PostRequestHandler, 
      *
      * @see PostRequestValidator::validatePostRequest()
      */
-    public function validatePostRequest()
+    public function validatePostRequest(): bool
     {
         return isset($_POST['quickswitchBenutzerId']) && ! isset($_POST['datumvon']) || isset($_POST['datumvon']) && $_POST['datumvon'] != "";
     }

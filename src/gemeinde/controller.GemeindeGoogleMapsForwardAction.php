@@ -6,7 +6,7 @@ class GemeindeGoogleMapsForwardAction implements GetRequestHandler
     public function __construct()
     {}
 
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         return isset($_GET['start'], $_GET['end']);
     }
@@ -18,7 +18,7 @@ class GemeindeGoogleMapsForwardAction implements GetRequestHandler
         return $htmlStatus;
     }
 
-    public function prepareGet()
+    public function prepareGet(): void
     {
         $_GET['start'] = intval($_GET['start']);
         $_GET['end'] = intval($_GET['end']);

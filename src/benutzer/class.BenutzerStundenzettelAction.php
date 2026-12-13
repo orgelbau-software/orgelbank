@@ -6,11 +6,11 @@ class BenutzerStundenzettelAction extends MitarbeiterStundenzettelAction {
         $this->jahr = $pJahr;
     }
     
-    public function validateGetRequest() {
+    public function validateGetRequest(): bool {
         return true;
     }
     
-    public function prepareGet() {
+    public function prepareGet(): void {
         return;
     }
 }

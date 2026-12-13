@@ -9,7 +9,7 @@ class OrgelListeAction implements GetRequestHandler, PostRequestHandler
      *
      * @see GetRequestHandler::validateGetRequest()
      */
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         return true;
     }
@@ -33,7 +33,7 @@ class OrgelListeAction implements GetRequestHandler, PostRequestHandler
      *
      * @see GetRequestHandler::prepareGet()
      */
-    public function prepareGet()
+    public function prepareGet(): void
     {
         // TODO Auto-generated method stub
     }
@@ -193,9 +193,9 @@ class OrgelListeAction implements GetRequestHandler, PostRequestHandler
      *
      * @see PostRequestHandler::preparePost()
      */
-    public function preparePost()
+    public function preparePost(): void
     {
-        return $this->prepareGet();
+        $this->prepareGet();
     }
 
     /**

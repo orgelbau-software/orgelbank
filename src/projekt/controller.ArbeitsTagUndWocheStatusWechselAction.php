@@ -11,7 +11,7 @@ class ArbeitsTagUndWocheStatusWechselAction implements GetRequestHandler
      *
      * @see GetRequestHandler::validateGetRequest()
      */
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         global $webUser;
         if (! $webUser->isAdmin()) {
@@ -60,7 +60,7 @@ class ArbeitsTagUndWocheStatusWechselAction implements GetRequestHandler
      *
      * @see GetRequestHandler::prepareGet()
      */
-    public function prepareGet()
+    public function prepareGet(): void
     {}
 
     /**

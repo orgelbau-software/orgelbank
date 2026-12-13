@@ -38,3 +38,12 @@ ALTER TABLE `gemeinde` ADD `g_leitwegid` VARCHAR(50) NULL DEFAULT NULL AFTER `g_
 INSERT INTO `aufgabe` (`au_id`, `au_bezeichnung`, `au_beschreibung`, `au_geloescht`, `au_parentid`, `au_lastchange`, `au_createdate`) VALUES ('1', '(Intern)', 'Intern', '0', '0', '2026-12-07 09:20:09.000000', '2026-12-07 09:20:09.000000');
 INSERT INTO `aufgabe` (`au_id`, `au_bezeichnung`, `au_beschreibung`, `au_geloescht`, `au_parentid`, `au_lastchange`, `au_createdate`) VALUES ('2', 'Krank', 'Krank', '0', '1', '2026-12-07 09:20:35.000000', '2026-12-07 09:20:35.000000');
 INSERT INTO `aufgabe` (`au_id`, `au_bezeichnung`, `au_beschreibung`, `au_geloescht`, `au_parentid`, `au_lastchange`, `au_createdate`) VALUES ('3', 'Urlaub', 'Urlaub', '0', '1', '2026-12-07 09:20:35.000000', '2026-12-07 09:20:35.000000');
+
+
+ALTER TABLE `rechnung_pflege` ADD `rp_kaeuferreferenz` VARCHAR(100) NULL AFTER `rp_zieldatum`;
+ALTER TABLE `rechnung_stunde` ADD `rs_kaeuferreferenz` VARCHAR(100) NULL AFTER `rs_zieldatum`;
+ALTER TABLE `rechnung_end` ADD `re_kaeuferreferenz` VARCHAR(100) NULL AFTER `re_zieldatum`;
+ALTER TABLE `rechnung_abschlag` ADD `ra_kaeuferreferenz` VARCHAR(100) NULL AFTER `ra_zieldatum`;
+ALTER TABLE `rechnung_position` ADD `rpos_kaeuferreferenz` VARCHAR(100) NULL AFTER `rpos_text`;
+
+ALTER TABLE `gemeinde` ADD `g_rechnungsabteilung` VARCHAR(100) NULL AFTER `g_rgemeinde`, ADD `g_rechnungsemail` VARCHAR(100) NULL AFTER `g_rechnungsabteilung`;

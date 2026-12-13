@@ -9,7 +9,7 @@ class ProjektMitarbeiterVerwaltung implements GetRequestHandler, PostRequestHand
      *
      * @return bool
      */
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         return true;
     }
@@ -30,7 +30,7 @@ class ProjektMitarbeiterVerwaltung implements GetRequestHandler, PostRequestHand
      * {@inheritdoc}
      *
      */
-    public function prepareGet()
+    public function prepareGet(): void    
     {
         return;
     }
@@ -393,7 +393,7 @@ class ProjektMitarbeiterVerwaltung implements GetRequestHandler, PostRequestHand
      *
      * @see PostRequestHandler::preparePost()
      */
-    public function preparePost()
+    public function preparePost(): void
     {
         return;
     }

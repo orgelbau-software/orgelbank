@@ -9,7 +9,7 @@ class AnsprechpartnerLoeschen implements GetRequestHandler, PostRequestHandler, 
      *
      * @return bool
      */
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         if (! isset($_GET['aid']))
             return false;
@@ -32,7 +32,7 @@ class AnsprechpartnerLoeschen implements GetRequestHandler, PostRequestHandler, 
      * {@inheritdoc}
      *
      */
-    public function prepareGet()
+    public function prepareGet(): void
     {
         return;
     }
@@ -95,7 +95,7 @@ class AnsprechpartnerLoeschen implements GetRequestHandler, PostRequestHandler, 
      *
      * @see PostRequestHandler::preparePost()
      */
-    public function preparePost()
+    public function preparePost(): void
     {
         // TODO Auto-generated method stub
     }
@@ -114,7 +114,7 @@ class AnsprechpartnerLoeschen implements GetRequestHandler, PostRequestHandler, 
      * {@inheritDoc}
      * @see PostRequestValidator::validatePostRequest()
      */
-    public function validatePostRequest()
+    public function validatePostRequest(): bool
     {
         if(! isset($_POST['objektid'])) {
             return false;

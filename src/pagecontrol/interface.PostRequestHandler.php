@@ -3,7 +3,7 @@
 interface PostRequestHandler
 {
 
-    public function preparePost();
+    public function preparePost(): void;
 
     public function executePost();
 }

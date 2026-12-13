@@ -40,9 +40,21 @@ class Gemeinde extends SimpleDatabaseStorageObjekt
 
     /**
      * 
-     * @var string XRechnung LeitwegID
+     * @var string E-Rechnung LeitwegID
      */
     private $strLeitwegID;
+
+    /**
+     * 
+     * @var string E-Rechnung Versandadresse fuer Rechnungen
+     */
+    private $strRechnungsEmail;
+
+    /**
+     * 
+     * @var string E-Rechnung Abteilung fuer Rechnungen
+     */
+    private $strRechnungsAbteilung;
 
     /**
      * Bezirk
@@ -114,6 +126,8 @@ class Gemeinde extends SimpleDatabaseStorageObjekt
         $ht->add("k_id", $this->getKID());
         $ht->add("g_kundennr", $this->getKundenNr());
         $ht->add("g_leitwegid", $this->getLeitwegID());
+        $ht->add("g_rechnungsemail", $this->getRechnungsEmail());
+        $ht->add("g_rechnungsabteilung", $this->getRechnungsAbteilung());
         $ht->add("g_kirche", $this->getKirche());
         $ht->add("g_ranschrift", $this->getRAnschrift());
         $ht->add("g_rgemeinde", $this->getRGemeinde());
@@ -135,6 +149,8 @@ class Gemeinde extends SimpleDatabaseStorageObjekt
         $this->setKID($rs['k_id']);
         $this->setKundennr($rs['g_kundennr']);
         $this->setLeitwegID($rs['g_leitwegid']);
+        $this->setRechnungsEmail($rs['g_rechnungsemail']);
+        $this->setRechnungsAbteilung($rs['g_rechnungsabteilung']);
         $this->setKirche($rs['g_kirche']);
         $this->setRAnschrift($rs['g_ranschrift']);
         $this->setRGemeinde($rs['g_rgemeinde']);
@@ -487,6 +503,42 @@ class Gemeinde extends SimpleDatabaseStorageObjekt
             $this->iRechnungAdress = new Adresse($this->getRechnungAdressId());
         }
         return $this->iRechnungAdress;
+    }
+
+    public function getRechnungsAbteilung(): string|null
+    {
+        return $this->strRechnungsAbteilung;
+    }
+    
+    /**
+     * 
+     * @param string $pRechnungsAbteilung Abteilung für Rechnungen
+     * @return void 
+     */
+    public function setRechnungsAbteilung($pRechnungsAbteilung): void
+    {
+        if ($this->strRechnungsAbteilung != $pRechnungsAbteilung) {
+            $this->strRechnungsAbteilung = $pRechnungsAbteilung;
+            $this->setChanged(true);
+        }
+    }
+
+    public function getRechnungsEmail(): string|null
+    {
+        return $this->strRechnungsEmail;
+    }
+    
+    /**
+     * 
+     * @param string $pRechnungsEmail Email für Rechnungen
+     * @return void 
+     */
+    public function setRechnungsEmail($pRechnungsEmail): void
+    {
+        if ($this->strRechnungsEmail != $pRechnungsEmail) {
+            $this->strRechnungsEmail = $pRechnungsEmail;
+            $this->setChanged(true);
+        }
     }
 }
 

@@ -11,7 +11,7 @@ class JahresurlaubAnlegenAction implements GetRequestHandler, PostRequestHandler
      *
      * @see GetRequestHandler::validateGetRequest()
      */
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         global $webUser;
         if (! $webUser->isAdmin()) {
@@ -39,7 +39,7 @@ class JahresurlaubAnlegenAction implements GetRequestHandler, PostRequestHandler
      *
      * @see GetRequestHandler::prepareGet()
      */
-    public function prepareGet()
+    public function prepareGet(): void
     {
     }
 
@@ -64,7 +64,7 @@ class JahresurlaubAnlegenAction implements GetRequestHandler, PostRequestHandler
      *
      * @see PostRequestHandler::preparePost()
      */
-    public function preparePost()
+    public function preparePost(): void
     {
     }
 
@@ -120,7 +120,7 @@ class JahresurlaubAnlegenAction implements GetRequestHandler, PostRequestHandler
      *
      * @see PostRequestValidator::validatePostRequest()
      */
-    public function validatePostRequest()
+    public function validatePostRequest(): bool
     {
         return isset($_POST['jahr']) && strlen($_POST['jahr']) == 4;
     }

@@ -6,7 +6,7 @@ class GemeindeGeocodeAPIAction implements GetRequestHandler
     public function __construct()
     {}
 
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         return isset($_GET['gid']);
     }
@@ -18,7 +18,7 @@ class GemeindeGeocodeAPIAction implements GetRequestHandler
         return $htmlStatus;
     }
 
-    public function prepareGet()
+    public function prepareGet(): void
     {
         $_GET['gid'] = intval($_GET['gid']);
     }

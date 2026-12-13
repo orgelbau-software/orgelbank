@@ -41,7 +41,7 @@ abstract class Rechnung extends SimpleDatabaseStorageObjekt
 
     /**
      * 
-     * @var timestamp
+     * @var string
      */
     protected $datum;
 
@@ -69,6 +69,12 @@ abstract class Rechnung extends SimpleDatabaseStorageObjekt
      */
     protected $eingangsAnmerkung;
 
+    /**
+     * 
+     * @var string Optionale Kaeufer Referenz, z.B. Kundenummer, LeitwegID oder anderes.
+     */
+    protected $kaeuferReferenz;
+
     // Konstruktor
     public function __construct($iID = 0, $primaryKey = "r_id", $tableName = "rechnung", $tablePrefix = "r_")
     {
@@ -95,7 +101,7 @@ abstract class Rechnung extends SimpleDatabaseStorageObjekt
         $ht->add($this->tablePrefix . "eingangsdatum", $this->getEingangsDatum());
         $ht->add($this->tablePrefix . "eingangsbetrag", $this->getEingangsBetrag());
         $ht->add($this->tablePrefix . "eingangsanmerkung", $this->getEingangsAnmerkung());
-        
+        $ht->add($this->tablePrefix . "kaeuferreferenz", $this->getKaeuferReference());
         return $ht;
     }
 
@@ -105,7 +111,7 @@ abstract class Rechnung extends SimpleDatabaseStorageObjekt
         $this->setId($rs[$this->tablePrefix . "id"]);
         $this->setNummer($rs[$this->tablePrefix . "nummer"]);
         $this->setGemeindeID($rs['g_id']);
-        $this->setDatumWellFormated($rs[$this->tablePrefix . "datum"]);
+        $this->setDatum($rs[$this->tablePrefix . "datum"]);
         $this->setZieldatum($rs[$this->tablePrefix . "zieldatum"]);
         $this->setNettoBetrag($rs[$this->tablePrefix . "nettobetrag"]);
         $this->setBruttoBetrag($rs[$this->tablePrefix . "bruttobetrag"]);
@@ -114,6 +120,7 @@ abstract class Rechnung extends SimpleDatabaseStorageObjekt
         $this->setEingangsBetrag($rs[$this->tablePrefix . "eingangsbetrag"]);
         $this->setEingangsDatum($rs[$this->tablePrefix . "eingangsdatum"]);
         $this->setEingangsAnmerkung($rs[$this->tablePrefix . "eingangsanmerkung"]);
+        $this->setKaeuferReference($rs[$this->tablePrefix . "kaeuferreferenz"]);
     }
 
     /**
@@ -122,7 +129,7 @@ abstract class Rechnung extends SimpleDatabaseStorageObjekt
      *
      * @return double Rechnungsbetrag
      */
-    public function getNettoBetrag($formatiert = false)
+    public function getNettoBetrag($formatiert = false): string|float
     {
         if ($formatiert)
             return Rechnung::toWaehrung($this->nettoBetrag);
@@ -135,7 +142,7 @@ abstract class Rechnung extends SimpleDatabaseStorageObjekt
      * @param bool $berechneBrutto 
      * @return void 
      */
-    public function setNettoBetrag($betrag, $berechneBrutto = false)
+    public function setNettoBetrag($betrag, $berechneBrutto = false): void
     {
         $this->nettoBetrag = $betrag;
         if ($berechneBrutto === true) {
@@ -143,13 +150,13 @@ abstract class Rechnung extends SimpleDatabaseStorageObjekt
         }
     }
 
-    public function berrechneBrutto()
+    public function berrechneBrutto(): void
     {
         $this->MwSt = round($this->nettoBetrag * $this->MwStSatz, 2);
         $this->bruttoBetrag = $this->nettoBetrag + $this->MwSt;
     }
 
-    public function getBruttoBetrag($formatiert = false)
+    public function getBruttoBetrag($formatiert = false): string|float
     {
         if ($formatiert) {
             return Rechnung::toWaehrung($this->bruttoBetrag);
@@ -162,7 +169,7 @@ abstract class Rechnung extends SimpleDatabaseStorageObjekt
      * @param float $betrag 
      * @return void 
      */
-    public function setBruttoBetrag($betrag)
+    public function setBruttoBetrag($betrag): void
     {
         $this->bruttoBetrag = $betrag;
     }
@@ -173,12 +180,12 @@ abstract class Rechnung extends SimpleDatabaseStorageObjekt
      * @param mixed $betrag
      * @return string
      */
-    public static function toWaehrung($betrag)
+    public static function toWaehrung($betrag): string
     {
         return number_format($betrag, 2, ",", ".");
     }
 
-    public function getDatum($formatiert = false)
+    public function getDatum($formatiert = false): string
     {
         if ($formatiert) {
             return date("d.m.Y", strtotime($this->datum));
@@ -186,51 +193,68 @@ abstract class Rechnung extends SimpleDatabaseStorageObjekt
         return $this->datum;
     }
 
-    public function getGemeindeID()
+    public function getGemeindeID(): int
     {
         return $this->gemeindeID;
     }
 
-    public function getNummer()
+    public function getNummer(): string
     {
         return $this->nummer;
     }
 
-    public function getZieldatum($formatiert = false)
+    public function getZieldatum($formatiert = false): string|null
     {
-        if ($formatiert) {
+        if ($formatiert && $this->zieldatum != null) {
             return date("d.m.Y", strtotime($this->zieldatum));
         }
         return $this->zieldatum;
     }
 
-    public function setDatum($datum)
+    /**
+     * Rechnungsdatum
+     * @param string $datum 
+     * @return void 
+     */
+    public function setDatum($datum): void
     {
         $this->datum = $datum;
     }
 
-    public function setDatumWellFormated($datum)
-    {
-        $this->datum = $datum;
-    }
-
+    /**
+     * 
+     * @param int $gemeindeID 
+     * @return void 
+     */
     public function setGemeindeID($gemeindeID)
     {
         $this->gemeindeID = $gemeindeID;
     }
 
+    /**
+     * 
+     * @param string $nummer 
+     * @return void 
+     */
     public function setNummer($nummer)
     {
         $this->nummer = $nummer;
     }
 
-    public function setZieldatum($datum)
+    /**
+     * 
+     * @param string $datum 
+     * @return void 
+     */
+    public function setZieldatum($datum): void
     {
-        $datum = date("Y-m-d", strtotime($datum));
+        if($datum != "") {
+            $datum = date("Y-m-d", strtotime($datum));
+        }
         $this->zieldatum = $datum;
     }
 
-    public function getMwSt($formatiert = false)
+    public function getMwSt($formatiert = false): string|float
     {
         if ($formatiert)
             return Rechnung::toWaehrung($this->MwSt);
@@ -242,7 +266,12 @@ abstract class Rechnung extends SimpleDatabaseStorageObjekt
         return $this->MwStSatz;
     }
 
-    public function setMwSt($MwSt)
+    /**
+     * 
+     * @param mixed $MwSt 
+     * @return void 
+     */
+    public function setMwSt($MwSt): void
     {
         $this->MwSt = $MwSt;
     }
@@ -253,19 +282,19 @@ abstract class Rechnung extends SimpleDatabaseStorageObjekt
      * @return void 
      * @throws IllegalArgumentException 
      */
-    public function setMwStSatz($MwStSatz)
+    public function setMwStSatz($MwStSatz): void
     {
         if ($MwStSatz >= 1) {
-            throw new IllegalArgumentException("MwSt Satz muss kleiner 1 sein", null);
+            throw new IllegalArgumentException("MwSt Satz muss kleiner 1 sein", 0);
         }
         
         if ($MwStSatz <= 0) {
-            throw new IllegalArgumentException("MwSt Satz muss groesser 0 sein", null);
+            throw new IllegalArgumentException("MwSt Satz muss groesser 0 sein", 0);
         }
         $this->MwStSatz = $MwStSatz;
     }
 
-    public function getEingangsDatum($formatiert = false)
+    public function getEingangsDatum($formatiert = false): string|null
     {
         if ($formatiert) {
             return date("d.m.Y", strtotime($this->eingangsDatum));
@@ -273,31 +302,61 @@ abstract class Rechnung extends SimpleDatabaseStorageObjekt
         return $this->eingangsDatum;
     }
 
-    public function getEingangsBetrag($formatiert = false)
+    /**
+     * 
+     * @param bool $formatiert 
+     * @return string 
+     */
+    public function getEingangsBetrag($formatiert = false): string|null
     {
         if ($formatiert)
             return Rechnung::toWaehrung($this->eingangsBetrag);
         return $this->eingangsBetrag;
     }
 
-    public function setEingangsDatum($eingangsDatum)
+    /**
+     * 
+     * @param string $eingangsDatum 
+     * @return void 
+     */
+    public function setEingangsDatum($eingangsDatum): void
     {
         $this->eingangsDatum = $eingangsDatum;
     }
 
-    public function setEingangsBetrag($eingangsBetrag)
+    /**
+     * 
+     * @param string $eingangsBetrag 
+     * @return void 
+     */
+    public function setEingangsBetrag($eingangsBetrag): void
     {
         $this->eingangsBetrag = $eingangsBetrag;
     }
 
-    public function getEingangsAnmerkung()
+    public function getEingangsAnmerkung(): string|null
     {
         return $this->eingangsAnmerkung;
     }
 
-    public function setEingangsAnmerkung($eingangsAnmerkung)
+    /**
+     * 
+     * @param string $eingangsAnmerkung 
+     * @return void 
+     */
+    public function setEingangsAnmerkung($eingangsAnmerkung): void
     {
         $this->eingangsAnmerkung = $eingangsAnmerkung;
+    }
+
+    public function getKaeuferReference(): string|null
+    {
+        return $this->kaeuferReferenz;
+    }
+
+    public function setKaeuferReference(string|null $kaeuferReferenz): void
+    {
+        $this->kaeuferReferenz = $kaeuferReferenz;
     }
     
 }

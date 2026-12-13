@@ -35,16 +35,11 @@ if (isset($_GET['action'])) {
             
             $t->replace("<!--Anschrift-->", Output::formatString($g->getRAnschrift()));
             $t->replace("<!--Kirche-->", Output::formatString($g->getKirche()));
-            $t->replace("<!--Strasse-->", Output::formatString($g->getRechnungAdresse()
-                ->getStrasse()));
-            $t->replace("<!--Hausnummer-->", Output::formatString($g->getRechnungAdresse()
-                ->getHausnummer()));
-            $t->replace("<!--PLZ-->", Output::formatString($g->getRechnungAdresse()
-                ->getPLZ()));
-            $t->replace("<!--Ort-->", Output::formatString($g->getRechnungAdresse()
-                ->getOrt()));
-            $t->replace("<!--Land-->", Output::formatString($g->getRechnungAdresse()
-                ->getLand()));
+            $t->replace("<!--Strasse-->", Output::formatString($g->getRechnungAdresse()->getStrasse()));
+            $t->replace("<!--Hausnummer-->", Output::formatString($g->getRechnungAdresse()->getHausnummer()));
+            $t->replace("<!--PLZ-->", Output::formatString($g->getRechnungAdresse()->getPLZ()));
+            $t->replace("<!--Ort-->", Output::formatString($g->getRechnungAdresse()->getOrt()));
+            $t->replace("<!--Land-->", Output::formatString($g->getRechnungAdresse()->getLand()));
             $t->replace("<!--Text-->", $titel);
             
             if ($r != null) {
@@ -84,6 +79,7 @@ if (isset($_GET['action'])) {
             
             $retVal = array();
             $retVal['kundennr'] = $g->getKundenNr();
+            $retVal['leitwegid'] = $g->getLeitwegID();
             $retVal['anschrift'] = $g->getRAnschrift();
             $retVal['kirche'] = $g->getRGemeinde();
             $retVal['strasse'] = $g->getRechnungAdresse()->getStrasse();

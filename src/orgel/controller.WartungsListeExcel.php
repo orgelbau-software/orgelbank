@@ -9,7 +9,7 @@ class WartungsListeExcel implements GetRequestHandler
      *
      * @return bool
      */
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         return true;
     }
@@ -30,7 +30,7 @@ class WartungsListeExcel implements GetRequestHandler
      * {@inheritdoc}
      *
      */
-    public function prepareGet()
+    public function prepareGet(): void
     {
         return;
     }

@@ -9,15 +9,15 @@ class OptionValueAction implements GetRequestHandler, PostRequestHandler, PostRe
      */
     private $tplStatus = null;
 
-    public function validatePostRequest()
+    public function validatePostRequest(): bool
     {
         return true;
     }
 
-    public function handleInvalidPost()
+    public function handleInvalidPost(): void
     {}
 
-    public function preparePost()
+    public function preparePost(): void
     {}
 
     public function executePost()
@@ -29,15 +29,15 @@ class OptionValueAction implements GetRequestHandler, PostRequestHandler, PostRe
         return $this->executeGet();
     }
 
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         return true;
     }
 
-    public function handleInvalidGet()
+    public function handleInvalidGet(): void
     {}
 
-    public function prepareGet()
+    public function prepareGet(): void
     {}
 
     public function executeGet()

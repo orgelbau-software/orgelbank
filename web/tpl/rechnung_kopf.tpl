@@ -24,6 +24,9 @@
 					<td id="kundennr"><!--KundenNr--></td>
 				</tr>
 				<tr>
+					<td id="leitwegid"><!--LeitwegID--></td>
+				</tr>
+				<tr>
 					<td id="anschrift"><!--Anschrift--></td>
 				</tr>
 				<tr>

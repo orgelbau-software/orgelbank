@@ -5,7 +5,7 @@ class RechnungsPositionsSuggestionAction implements GetRequestHandler
 
     private $term = "";
 
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         return isset($_GET['term']) && strlen($_GET['term']) > 0;
     }
@@ -17,7 +17,7 @@ class RechnungsPositionsSuggestionAction implements GetRequestHandler
         return $tpl;
     }
 
-    public function prepareGet()
+    public function prepareGet(): void
     {
         $this->term = addslashes($_GET['term']);
     }

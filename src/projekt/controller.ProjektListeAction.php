@@ -7,7 +7,7 @@ class ProjektListeAction implements GetRequestHandler
 	 * {@inheritdoc}
 	 * @return bool
 	 */
-	public function validateGetRequest() {
+	public function validateGetRequest(): bool {
         return true;
 	}
 	
@@ -22,7 +22,7 @@ class ProjektListeAction implements GetRequestHandler
 	/**
 	 * {@inheritdoc}
 	 */
-	public function prepareGet() {
+	public function prepareGet(): void {
         return;
 	}
 	

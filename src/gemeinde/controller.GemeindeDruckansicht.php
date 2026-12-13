@@ -12,18 +12,18 @@ class GemeindeDruckansicht implements GetRequestHandler, PostRequestHandler
     public function __construct()
     {}
 
-    public function validatePostRequest()
+    public function validatePostRequest(): bool
     {
         return true;
     }
 
-    public function handleInvalidPost()
+    public function handleInvalidPost(): void
     {}
 
-    public function preparePost()
+    public function preparePost(): void
     {}
 
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         return true;
     }
@@ -47,7 +47,7 @@ class GemeindeDruckansicht implements GetRequestHandler, PostRequestHandler
         }
     }
 
-    public function prepareGet()
+    public function prepareGet(): void
     {
         // Sortierung
         if (! isset($_GET['dir']) || $_GET['dir'] == "asc") {

@@ -9,7 +9,7 @@ class AnsprechpartnerSpeichern implements PostRequestHandler, PostRequestValidat
      *
      * @see PostRequestHandler::preparePost()
      */
-    public function preparePost()
+    public function preparePost(): void
     {}
 
     /**
@@ -18,7 +18,7 @@ class AnsprechpartnerSpeichern implements PostRequestHandler, PostRequestValidat
      *
      * @see PostRequestValidator::validatePostRequest()
      */
-    public function validatePostRequest()
+    public function validatePostRequest(): bool
     {
         if (! $_POST || ! isset($_POST['aid'])) {
             return false;

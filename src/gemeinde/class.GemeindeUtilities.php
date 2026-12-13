@@ -2,6 +2,21 @@
 
 class GemeindeUtilities
 {
+    
+    /**
+     * Gibt die nächste Kundennummer für eine neue Gemeinde zurück
+     * 
+     * @return string
+     */
+    public static function naechsteGemeindeKundenNummer(): string
+    {
+        $sql = "SELECT MAX(g_kundennr) AS maxnr FROM gemeinde";
+        $oDB = DB::getInstance();
+        if (($r = $oDB->SelectQuery($sql)) !== false) {
+            return (string)($r[0]['maxnr'] + 1);
+        }
+        return "";
+    }
 
     /**
      * Added "NaechstePflege" am 18.02.2018

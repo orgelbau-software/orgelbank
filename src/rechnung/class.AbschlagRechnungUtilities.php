@@ -21,7 +21,13 @@ class AbschlagrechnungUtilities
         return AbschlagrechnungUtilities::queryDB($sql);
     }
 
-    public static function getAbschlagsRechnungenOhneEndRechnung($iGemeindeID, $strOrderBy = null)
+    /**
+     * 
+     * @param int $iGemeindeID 
+     * @param string $strOrderBy SQL OrderBy
+     * @return DatabaseStorageObjektCollection 
+     */
+    public static function getAbschlagsRechnungenOhneEndRechnung($iGemeindeID, $strOrderBy = null): DatabaseStorageObjektCollection
     {
         $sql = "SELECT 
 					*

@@ -131,7 +131,7 @@ class ArbeitszeitVerwaltungAction implements GetRequestHandler
      *
      * @see GetRequestHandler::validateGetRequest()
      */
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         return true;
     }
@@ -153,6 +153,6 @@ class ArbeitszeitVerwaltungAction implements GetRequestHandler
      *
      * @see GetRequestHandler::prepareGet()
      */
-    public function prepareGet()
+    public function prepareGet(): void
     {}
 }

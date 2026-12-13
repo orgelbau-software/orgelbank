@@ -183,7 +183,13 @@ class OrgelUtilities
         return OrgelUtilities::queryDBOrgelGemeinde($sql);
     }
 
-    public static function getGemeindeOrgeln($gid, $strOrderBy = null)
+    /**
+     * 
+     * @param int $gid GemeindeID
+     * @param mixed $strOrderBy SQL Order by 
+     * @return DatabaseStorageObjektCollection 
+     */
+    public static function getGemeindeOrgeln($gid, $strOrderBy = null): DatabaseStorageObjektCollection
     {
         $sql = "SELECT * FROM orgel o WHERE o.g_id = " . $gid . " AND o.o_aktiv = '1' ";
         if ($strOrderBy == null)

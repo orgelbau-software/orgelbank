@@ -9,7 +9,7 @@ class OrgelLoeschen implements GetRequestHandler, PostRequestHandler
      *
      * @return bool
      */
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         return true;
     }
@@ -30,12 +30,12 @@ class OrgelLoeschen implements GetRequestHandler, PostRequestHandler
      * {@inheritdoc}
      *
      */
-    public function prepareGet()
+    public function prepareGet(): void
     {
         return;
     }
 
-    public function preparePost()
+    public function preparePost(): void
     {
         return;
     }

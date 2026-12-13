@@ -13,7 +13,7 @@ class GemeindeDetailsAction implements GetRequestHandler, PostRequestHandler
      *
      * @see GetRequestHandler::validateGetRequest()
      */
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         return isset($_GET['gid']);
     }
@@ -35,7 +35,7 @@ class GemeindeDetailsAction implements GetRequestHandler, PostRequestHandler
      *
      * @see GetRequestHandler::prepareGet()
      */
-    public function prepareGet()
+    public function prepareGet(): void
     {
         $this->mGemeindeID = $_GET['gid'];
     }
@@ -90,10 +90,15 @@ class GemeindeDetailsAction implements GetRequestHandler, PostRequestHandler
         $tplGemeindeDetails->replace("LeitwegID", $oGemeinde->getLeitwegID());
         $tplGemeindeDetails->replace("RKirchenamt", $oGemeinde->getRAnschrift());
         $tplGemeindeDetails->replace("RGemeinde", $oGemeinde->getRGemeinde());
+        $tplGemeindeDetails->replace("RechnungsAbteilung", $oGemeinde->getRechnungsAbteilung());
+        $tplGemeindeDetails->replace("LeitwegID", $oGemeinde->getLeitwegID());
+        
         $tplGemeindeDetails->replace("RStrasse", $oGemeinde->getRechnungAdresse()->getStrasse());
         $tplGemeindeDetails->replace("RHausnummer", $oGemeinde->getRechnungAdresse()->getHausnummer());
         $tplGemeindeDetails->replace("RPLZ", $oGemeinde->getRechnungAdresse()->getPLZ());
         $tplGemeindeDetails->replace("ROrt", $oGemeinde->getRechnungAdresse()->getOrt());
+        $tplGemeindeDetails->replace("RechnungsEmail", $oGemeinde->getRechnungsEmail());
+        
         $tplGemeindeDetails->replace("Bezirk", $oGemeinde->getBID());
         $tplGemeindeDetails->replace("KM", $oGemeinde->getDistanz());
         $tplGemeindeDetails->replace("Fahrzeit", $oGemeinde->getFahrtzeit());
@@ -231,7 +236,7 @@ class GemeindeDetailsAction implements GetRequestHandler, PostRequestHandler
      *
      * @see PostRequestHandler::preparePost()
      */
-    public function preparePost()
+    public function preparePost(): void
     {
         $this->mGemeindeID = intval($_POST['gid']);
     }
@@ -262,6 +267,8 @@ class GemeindeDetailsAction implements GetRequestHandler, PostRequestHandler
         $oGemeinde->setLeitwegID($_POST['leitwegid']);
         $oGemeinde->setRAnschrift($_POST['ranschrift']);
         $oGemeinde->setRGemeinde($_POST['rgemeinde']);
+        $oGemeinde->setRechnungsabteilung($_POST['rechnungsabteilung']);
+        $oGemeinde->setRechnungsEmail($_POST['rechnungsemail']);
         
         $oGemeinde->getRechnungAdresse()->setType(Adresse::TYPE_RECHNUNG);
         $oGemeinde->getRechnungAdresse()->setStrasse($_POST['rstrasse']);

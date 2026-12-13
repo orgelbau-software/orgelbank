@@ -9,7 +9,7 @@ class AnsprechpartnerGemeindeVerbindung implements GetRequestHandler, PostReques
      *
      * @return bool
      */
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         return true;
     }
@@ -30,7 +30,7 @@ class AnsprechpartnerGemeindeVerbindung implements GetRequestHandler, PostReques
      * {@inheritdoc}
      *
      */
-    public function prepareGet()
+    public function prepareGet(): void
     {
         return;
     }
@@ -69,7 +69,7 @@ class AnsprechpartnerGemeindeVerbindung implements GetRequestHandler, PostReques
      *
      * @see PostRequestHandler::preparePost()
      */
-    public function preparePost()
+    public function preparePost(): void
     {
         // TODO Auto-generated method stub
     }
@@ -91,7 +91,7 @@ class AnsprechpartnerGemeindeVerbindung implements GetRequestHandler, PostReques
      *
      * @see PostRequestValidator::validatePostRequest()
      */
-    public function validatePostRequest()
+    public function validatePostRequest(): bool
     {
         return true;
     }
@@ -102,7 +102,7 @@ class AnsprechpartnerGemeindeVerbindung implements GetRequestHandler, PostReques
      *
      * @see PostRequestValidator::handleInvalidPost()
      */
-    public function handleInvalidPost()
+    public function handleInvalidPost(): void
     {
         // TODO Auto-generated method stub
     }

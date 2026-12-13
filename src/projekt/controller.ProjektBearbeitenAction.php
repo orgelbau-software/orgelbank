@@ -17,7 +17,7 @@ class ProjektBearbeitenAction implements GetRequestHandler, PostRequestHandler, 
      *
      * @see GetRequestHandler::validateGetRequest()
      */
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         return true;
     }
@@ -37,7 +37,7 @@ class ProjektBearbeitenAction implements GetRequestHandler, PostRequestHandler, 
      *
      * @see GetRequestHandler::prepareGet()
      */
-    public function prepareGet()
+    public function prepareGet(): void
     {}
 
     /**
@@ -144,7 +144,7 @@ class ProjektBearbeitenAction implements GetRequestHandler, PostRequestHandler, 
      *
      * @see PostRequestHandler::preparePost()
      */
-    public function preparePost()
+    public function preparePost(): void
     {
         Utilities::escapePost();
     }
@@ -218,7 +218,7 @@ class ProjektBearbeitenAction implements GetRequestHandler, PostRequestHandler, 
      *
      * @see PostRequestValidator::validatePostRequest()
      */
-    public function validatePostRequest()
+    public function validatePostRequest(): bool
     {
         if(!isset($_POST['pid'])) {
             $this->postValid = false;

@@ -9,7 +9,7 @@ class OrgelBildAction implements GetRequestHandler, PostRequestHandler, PostRequ
 
     private $action;
     
-    public function preparePost()
+    public function preparePost(): void
     {
         $this->oid = intval($_POST['o_id']);
         $this->action = "upload";
@@ -89,7 +89,7 @@ class OrgelBildAction implements GetRequestHandler, PostRequestHandler, PostRequ
         return $this->executeGet();
     }
 
-    public function validatePostRequest()
+    public function validatePostRequest(): bool
     {
         return isset($_POST['o_id']) && intval($_POST['o_id']) > 0;
     }
@@ -99,7 +99,7 @@ class OrgelBildAction implements GetRequestHandler, PostRequestHandler, PostRequ
         $this->handleInvalidGet();
     }
 
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         if (isset($_GET['oid']) == false) {
             return false;
@@ -124,7 +124,7 @@ class OrgelBildAction implements GetRequestHandler, PostRequestHandler, PostRequ
         return $htmlStatus;
     }
 
-    public function prepareGet()
+    public function prepareGet(): void
     {
         $this->oid = intval($_GET['oid']);
         $this->action = $_GET['action'];

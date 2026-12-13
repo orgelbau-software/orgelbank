@@ -21,11 +21,11 @@ class PflegeRechnungUtilities
 
     /**
      *
-     * @param Integer $iGemeindeID            
-     * @param String $datum
+     * @param int $iGemeindeID            
+     * @param string $datum
      *            Das Datum ab wann die letzte Rechnung gesucht werden soll.
      */
-    public static function getLetztePflegeRechnungVor($iGemeindeID, $datum)
+    public static function getLetztePflegeRechnungVor($iGemeindeID, $datum): PflegeRechnung|null
     {
         $datum = date("Y-m-d", strtotime($datum));
         $sql = "SELECT * FROM rechnung_pflege rp WHERE g_id = " . $iGemeindeID . " AND rp_datum < '" . $datum . "' ORDER BY rp_datum DESC LIMIT 1";
@@ -43,7 +43,7 @@ class PflegeRechnungUtilities
      * Wird im IFrame in den Gemeindedetails verwendet
      *
      * @param int $iGemeindeID            
-     * @param String $strOrderBy            
+     * @param string $strOrderBy            
      * @return DatabaseStorageObjektCollection
      */
     public static function zeigeGemeindeRechnung($iGemeindeID, $strOrderBy = null)

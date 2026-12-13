@@ -9,6 +9,10 @@
 class DatabaseStorageObjektCollection implements Iterator, ArrayAccess
 {
 
+    /**
+     * 
+     * @var ArrayList
+     */
     private $list;
 
     /**

@@ -8,7 +8,7 @@ class MitarbeiterStundenzettelAction implements GetRequestHandler {
      * {@inheritDoc}
      * @see GetRequestHandler::validateGetRequest()
      */
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         return isset($_GET['bid']);
     }
@@ -29,7 +29,7 @@ class MitarbeiterStundenzettelAction implements GetRequestHandler {
      * {@inheritDoc}
      * @see GetRequestHandler::prepareGet()
      */
-    public function prepareGet()
+    public function prepareGet(): void
     {
         $this->benutzerId = intval($_GET['bid']);
         $this->jahr = isset($_GET['jahr']) ? intval($_GET['jahr']) : null;

@@ -3,6 +3,11 @@ use horstoeko\zugferd\ZugferdDocumentBuilder;
 use horstoeko\zugferd\ZugferdProfiles;
 use horstoeko\zugferd\codelists\ZugferdUnitCodes;
 
+// for PDF generation
+use horstoeko\zugferd\ZugferdDocumentReader;
+use horstoeko\zugferd\ZugferdDocumentPdfMerger;
+use horstoeko\zugferdvisualizer\ZugferdVisualizer;
+
 class XRechnungsAction  implements GetRequestHandler
 {
 
@@ -15,7 +20,7 @@ class XRechnungsAction  implements GetRequestHandler
     public function __construct() {}
 
 
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         // return isset($_GET['gid']);
         return true;
@@ -28,7 +33,7 @@ class XRechnungsAction  implements GetRequestHandler
         return $htmlStatus;
     }
 
-    public function prepareGet()
+    public function prepareGet(): void
     {
         $this->iRechnungsID = intval($_GET['id']);
     }
@@ -49,6 +54,12 @@ class XRechnungsAction  implements GetRequestHandler
         $unsereUmsatzsteuerIdentifikationsnummer = ConstantLoader::getRechnungUmsatzsteuerID();
         $unsereSteuerNummer = "123/456/78901";
         $unsereIBAN = ConstantLoader::getRechnungIBAN();
+        if($unsereIBAN == "") {
+            die("Keine IBAN für die Firma hinterlegt.");
+        }
+        // Leerzeichen entfernen, da sonst die XRechnung nicht validiert wird
+        $unsereIBAN = str_replace(" ", "", $unsereIBAN);
+
         $unserKontoinhaber = $unsereFirma->getAnzeigeName();
 
         // TODO
@@ -68,7 +79,7 @@ class XRechnungsAction  implements GetRequestHandler
 
         // Allgemein Daten
         $document->setDocumentInformation($rechnung->getNummer(), "380", $rechnungsDatum, $waehrung);
-        $document->addDocumentPaymentTerm("Zahlbar innerhalb bis zum angeben Datum ohne Abzuege.", new DateTime($rechnung->getZieldatum(false)));
+        $document->addDocumentPaymentTerm("Zahlbar bis zum angeben Datum ohne Abzuege.", new DateTime($rechnung->getZieldatum(false)));
         $document->addDocumentPaymentMean(58, null, null, null, null, null, $unsereIBAN, $unserKontoinhaber, null, null);
         $document->setDocumentSupplyChainEvent($rechnungsDatum);
 
@@ -87,7 +98,11 @@ class XRechnungsAction  implements GetRequestHandler
             return $tpl;
         }
         $document->setDocumentBuyer($gemeinde->getRAnschrift(), $gemeinde->getKundenNr());
-        $document->setDocumentBuyerReference($leitwegId);
+        if($rechnung->getKaeuferReference() == "") {
+            die("keine Käuferreferenz für die Rechnung hinterlegt. Bitte in der Rechnung die Käuferreferenz eintragen.");
+        }
+        $document->setDocumentBuyerReference($rechnung->getKaeuferReference());
+        
         $document->setDocumentBuyerAddress($gemeindeRechnungsAnschrift->getStrasse(), "", "", $gemeindeRechnungsAnschrift->getPlz(), $gemeindeRechnungsAnschrift->getOrt(), $laenderCodeISO_3166_1_Alpha_2);
         // CoPilot sagt, brauchen wir nicht
         //$document->setDocumentBuyerContact($kundeAnsprechpartnerName, $kundeAnsprechpartnerAbteilung, $kundeAnsprechpartnerTelefon, $kundeAnsprechpartnerFax, $kundeAnsprechpartnerEMail);
@@ -98,14 +113,17 @@ class XRechnungsAction  implements GetRequestHandler
         $document->addDocumentNote($rechnung->getText2() != "" ? $rechnung->getText2() : "");      
 
         // Positionen
-        //  $col = RechnungsPositionUtilities::getRechnungsPositionen($rechnung->getID(), $rechnung->getType());
-        //   $iPos = 1;
-        //    foreach ($col as $currentPos) {
-        //         if($currentPos->getText() != "") {
-        //              $document->addNewPosition($iPos ++);
-        //               $document->setDocumentPositionNote($currentPos->getText());
-        //            }
-        //        }
+        $col = RechnungsPositionUtilities::getRechnungsPositionen($rechnung->getID(), $rechnung->getType());
+        $iPos = 1;
+        $positionsBezeichnung = "";
+        foreach ($col as $currentPos) {
+            if($currentPos->getText() != "") {
+                //$document->addNewPosition($iPos ++);
+                //$document->setDocumentPositionNote($currentPos->getText());
+                $positionsBezeichnung .= "Position " . $iPos . ": " . $currentPos->getText() . ", ";
+                $iPos++;
+            }
+        }
         
         // Summen
         $nettobetrag = $rechnung->getNettoBetrag();
@@ -116,7 +134,7 @@ class XRechnungsAction  implements GetRequestHandler
 
         // Dummy Position
         $document->addNewPosition(1);
-        $document->setDocumentPositionProductDetails('Allgemeine Dienstleistung', 'Dienstleistung gemäß Auftrag', null);
+        $document->setDocumentPositionProductDetails('Erbrachte Dienstleistung', $positionsBezeichnung, null);
         $document->setDocumentPositionQuantity(1, ZugferdUnitCodes::REC20_PIECE);
         $document->setDocumentPositionNetPrice($nettobetrag);
         $document->addDocumentPositionTax("S", "VAT", $mwstSatz);
@@ -133,13 +151,41 @@ class XRechnungsAction  implements GetRequestHandler
             $kircheOderOrt = str_replace("/", "-", ($gemeindeRechnungsAnschrift->getOrt() != "" ? $gemeindeRechnungsAnschrift->getOrt() : "leer"));
         }
 
-        $dateiname = $kircheOderOrt . "-" . $rechnung->getNummer() . ".xml";
-
+        //$dateiname = $kircheOderOrt . "-" . $rechnung->getNummer() . ".xml";
+//
         $xml = $document->getContent();
-        header('Content-Type: application/xml; charset=utf-8');
+        //header('Content-Type: application/xml; charset=utf-8');
+        //header("Content-Disposition: attachment; filename=".$dateiname);
+        //header('Content-Length: ' . strlen($xml));
+        //echo $xml;
+
+        // 1. XRechnung einlesen
+        $reader = ZugferdDocumentReader::readAndGuessFromContent($xml);
+
+        $visualizer = new ZugferdVisualizer($reader);
+        $visualizer->setTemplate(ROOTDIR . "/resources/vorlagen/rechnung_xrechnung_allgemein.tmpl");
+
+        $pdf = $visualizer->renderPdf();
+
+        // XML in PDF einbetten
+        $merger = new ZugferdDocumentPdfMerger($xml, $pdf);
+
+        $merger->setTitleTemplate('Rechnung %3$s');
+        $merger->setSubjectTemplate('Rechnung %3$s vom %2$s, Nr. %1$s');
+
+        $merger->generateDocument();
+
+        // Fertiges PDF als String holen
+        $pdfContent = $merger->downloadString();
+
+        // Download ausgeben
+        $dateiname = $kircheOderOrt . "-" . $rechnung->getNummer() . ".pdf";
+        header('Content-Type: application/pdf');
         header("Content-Disposition: attachment; filename=".$dateiname);
-        header('Content-Length: ' . strlen($xml));
-        echo $xml;
+        header('Content-Length: ' . strlen($pdfContent));
+        header('Cache-Control: private, no-store');
+        echo $pdfContent;
+
         return new Template("leer.tpl");
     }
 }

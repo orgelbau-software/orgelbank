@@ -6,7 +6,7 @@ class BenutzerVerlaufUebersichtAction implements GetRequestHandler
     public function __construct()
     {}
 
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         return true;
     }
@@ -14,7 +14,7 @@ class BenutzerVerlaufUebersichtAction implements GetRequestHandler
     public function handleInvalidGet()
     {}
 
-    public function prepareGet()
+    public function prepareGet(): void
     {}
 
     public function executeGet()

@@ -3,7 +3,7 @@
 class RechnungsListeAction implements GetRequestHandler, PostRequestHandler
 {
     #[Override]
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         return true;
     }
@@ -15,7 +15,7 @@ class RechnungsListeAction implements GetRequestHandler, PostRequestHandler
     }
 
     #[Override]
-    public function prepareGet()
+    public function prepareGet(): void
     {
         // nichts zu tun
     }
@@ -224,7 +224,7 @@ class RechnungsListeAction implements GetRequestHandler, PostRequestHandler
     }
 
     #[Override]
-    public function preparePost()
+    public function preparePost(): void
     {
         // nichts zu tun
     }

@@ -3,11 +3,11 @@
 interface GetRequestHandler
 {
 
-    public function validateGetRequest();
+    public function validateGetRequest(): bool;
 
     public function handleInvalidGet();
 
-    public function prepareGet();
+    public function prepareGet(): void;
 
     public function executeGet();
 }

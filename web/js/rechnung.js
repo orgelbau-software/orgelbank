@@ -109,6 +109,7 @@ function doAdresse() {
 			if(x != null) {
 				jQuery("#anschrift").html(x.anschrift);
 				jQuery("#kundennr").html(x.kundennr);
+				jQuery("#leitwegid").html(x.leitwegid);
 				jQuery("#gemeinde").html(x.kirche);
 				jQuery("#strasse").html(x.strasse + ' ' + x.hausnummer);
 				jQuery("#plzort").html(x.plz + ' ' + x.ort);
@@ -125,6 +126,7 @@ function doAdresse() {
 				
 				jQuery("#kosten_hauptstimmung").attr('value', x.kosten_hauptstimmung);
 				jQuery("#kosten_nebenstimmung").attr('value', x.kosten_nebenstimmung);
+				jQuery("#kaeuferreferenz").val(x.leitwegid?.trim() || x.kundennr || "");
 			} else {
 				jQuery("#anschrift").html("Fehler beim Ermitteln der Daten");
 			}

@@ -9,7 +9,7 @@ class NeueGemeindeAnlegen implements GetRequestHandler
      *
      * @return bool
      */
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         return true;
     }
@@ -30,7 +30,7 @@ class NeueGemeindeAnlegen implements GetRequestHandler
      * {@inheritdoc}
      *
      */
-    public function prepareGet()
+    public function prepareGet(): void
     {
         return;
     }
@@ -57,8 +57,10 @@ class NeueGemeindeAnlegen implements GetRequestHandler
         $tplGemeindeDetails->replace("Hausnummer", "");
         $tplGemeindeDetails->replace("PLZ", "");
         $tplGemeindeDetails->replace("Ort", "");
-        $tplGemeindeDetails->replace("RKundenNr", "");
+        $tplGemeindeDetails->replace("RKundenNr", GemeindeUtilities::naechsteGemeindeKundenNummer());
         $tplGemeindeDetails->replace("LeitwegID", "");
+        $tplGemeindeDetails->replace("RechnungsEmail", "");
+        $tplGemeindeDetails->replace("RechnungsAbteilung", "");
         $tplGemeindeDetails->replace("RKirchenamt", "");
         $tplGemeindeDetails->replace("RGemeinde", "");
         $tplGemeindeDetails->replace("RStrasse", "");

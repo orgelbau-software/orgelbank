@@ -3,8 +3,7 @@
 class AnsprechpartnerVerwaltung implements GetRequestHandler, PostRequestHandler
 {
 
-    public function preparePost() { 
-        return true;
+    public function preparePost(): void {
     }
 
     public function executePost() { return $this->executeGet(); }
@@ -15,7 +14,7 @@ class AnsprechpartnerVerwaltung implements GetRequestHandler, PostRequestHandler
      *
      * @return bool
      */
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         return true;
     }
@@ -36,7 +35,7 @@ class AnsprechpartnerVerwaltung implements GetRequestHandler, PostRequestHandler
      * {@inheritdoc}
      *
      */
-    public function prepareGet()
+    public function prepareGet(): void
     {
         return;
     }

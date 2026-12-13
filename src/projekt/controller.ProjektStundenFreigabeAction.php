@@ -217,7 +217,7 @@ class ProjektStundenFreigabeAction implements GetRequestHandler
      *
      * @see GetRequestHandler::validateGetRequest()
      */
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         if(!isset($_GET['uid']) || intval($_GET['uid']) <= 0 ) {
             $this->mFehlerMeldung = "Keine MitarbeiterID uebergeben.";
@@ -253,6 +253,6 @@ class ProjektStundenFreigabeAction implements GetRequestHandler
      *
      * @see GetRequestHandler::prepareGet()
      */
-    public function prepareGet()
+    public function prepareGet(): void
     {}
 }

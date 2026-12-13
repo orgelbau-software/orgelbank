@@ -9,7 +9,7 @@ class GemeindeKarteAction implements GetRequestHandler, PostRequestHandler
     public function __construct()
     {}
 
-    public function validatePostRequest()
+    public function validatePostRequest(): bool
     {
         return true;
     }
@@ -21,7 +21,7 @@ class GemeindeKarteAction implements GetRequestHandler, PostRequestHandler
         return $htmlStatus;
     }
 
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         // return isset($_GET['gid']);
         return true;
@@ -34,7 +34,7 @@ class GemeindeKarteAction implements GetRequestHandler, PostRequestHandler
         return $htmlStatus;
     }
 
-    public function preparePost()
+    public function preparePost(): void
     {
         if (isset($_POST['pflegevertrag'])) {
             $this->mPflegevertrag = intval($_POST['pflegevertrag']);
@@ -44,7 +44,7 @@ class GemeindeKarteAction implements GetRequestHandler, PostRequestHandler
         }
     }
 
-    public function prepareGet()
+    public function prepareGet(): void
     {
         // $_GET['gid'] = intval($_GET['gid']);
     }

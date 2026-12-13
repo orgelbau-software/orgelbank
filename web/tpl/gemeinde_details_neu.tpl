@@ -60,6 +60,10 @@
 					<td><input type="text" name="rgemeinde" id="gemeinde2" size="36" maxlength="50" value="<!--RGemeinde-->" class="txt270"></td>
 				</tr>
 				<tr>
+					<th>Abteilung:</th>
+					<td><input type="text" name="rechnungsabteilung" id="rechnungsabteilung" maxlength="50" value="<!--RechnungsAbteilung-->" class="txt270"></td>
+				</tr>
+				<tr>
 					<th>Straße:</th>
 					<td>
 						<input type="text" name="rstrasse" id="strasse2" size="28" maxlength="50" value="<!--RStrasse-->" class="txt215">
@@ -80,6 +84,10 @@
 							<!-- RLand -->
 						</select>
 					</td>
+				</tr>
+				<tr>
+					<th>E-Mail:</th>
+					<td><input type="email" name="rechnungsemail" id="rechnungsemail" maxlength="50" value="<!--RechnungsEmail-->" class="txt270"></td>
 				</tr>
 			</table>
 			<span style="cursor: pointer; text-decoration: underline" onclick="copy()">Anschrift ist Rechnungsanschrift</span>

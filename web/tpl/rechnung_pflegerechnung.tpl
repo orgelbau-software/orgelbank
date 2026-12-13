@@ -17,12 +17,18 @@
 				<td><input <!--disableForm--> type="text" name="rechnungsnummer" value="<!--Rechnungsnummer-->/<!--Rechnungsjahr-->" size="8"/></td>
 			</tr>
 			<tr>
+				<td class="tdbez">Referenz:</td>
+				<td colspan="5">
+					<input <!--disableForm--> type="text" id="kaeuferreferenz" name="kaeuferreferenz" value="<!--KaeuferReferenz-->" size="20"/>
+				</td>
+			</tr>
+			<tr>
 				<td class="tdbez">Rechnungsart:</td>
 				<td colspan="5">
 					<input id="bem1" style="border: 0px" type="radio" value="1" name="text" onclick="rechnungEinleitung('pflege', 'bemerkung1')" <!--disableForm-->/> 
 						<label for="bem1">Pflegevertrag</label>
 					<input id="bem2" style="border: 0px" type="radio" value="2" name="text" onclick="rechnungEinleitung('auftrag', 'bemerkung1')" <!--disableForm-->/>
-						<label for="bem2">Aufrag</label>
+						<label for="bem2">Auftrag</label>
 					<input id="bem3" style="border: 0px" type="radio" value="3" name="text" onclick="rechnungEinleitung('angebot', 'bemerkung1')" <!--disableForm-->/>
 						<label for="bem3">Angebot</label>
 					<input id="bem4" style="border: 0px" type="radio" value="4" name="text" onclick="rechnungEinleitung('pflegehaupt', 'bemerkung1')" <!--disableForm-->/>

@@ -9,7 +9,7 @@ class WartungsListeAction implements GetRequestHandler, PostRequestHandler, Post
      *
      * @see GetRequestHandler::validateGetRequest()
      */
-    public function validateGetRequest()
+    public function validateGetRequest(): bool  
     {
         if (! isset($_GET['oid'])) {
             return false;
@@ -34,7 +34,7 @@ class WartungsListeAction implements GetRequestHandler, PostRequestHandler, Post
      *
      * @see GetRequestHandler::prepareGet()
      */
-    public function prepareGet()
+    public function prepareGet(): void
     {
         // TODO Auto-generated method stub
     }
@@ -280,7 +280,7 @@ class WartungsListeAction implements GetRequestHandler, PostRequestHandler, Post
      *
      * @see PostRequestHandler::preparePost()
      */
-    public function preparePost()
+    public function preparePost(): void
     {}
 
     /**
@@ -300,7 +300,7 @@ class WartungsListeAction implements GetRequestHandler, PostRequestHandler, Post
      *
      * @see PostRequestValidator::validatePostRequest()
      */
-    public function validatePostRequest()
+    public function validatePostRequest(): bool
     {
         if (! isset($_POST['orgelId'])) {
             return false;

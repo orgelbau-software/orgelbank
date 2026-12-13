@@ -12,7 +12,7 @@ class ProjektMaterialRechnungenAction implements GetRequestHandler, PostRequestH
      *
      * @see GetRequestHandler::validateGetRequest()
      */
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         return true;
     }
@@ -37,7 +37,7 @@ class ProjektMaterialRechnungenAction implements GetRequestHandler, PostRequestH
      *
      * @see GetRequestHandler::prepareGet()
      */
-    public function prepareGet()
+    public function prepareGet(): void
     {
         $this->suchbegriff = "";
     }
@@ -91,7 +91,7 @@ class ProjektMaterialRechnungenAction implements GetRequestHandler, PostRequestH
      *
      * @see PostRequestHandler::preparePost()
      */
-    public function preparePost()
+    public function preparePost(): void
     {
         if (isset($_POST['suchbegriff'])) {
             $this->suchbegriff = trim($_POST['suchbegriff']);

@@ -17,7 +17,7 @@ class OrgelWartungAction implements GetRequestHandler
      *
      * @see GetRequestHandler::validateGetRequest()
      */
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
 //         return isset($_GET['oid'], $_GET['datum']);
         return isset($_GET['oid']);
@@ -42,7 +42,7 @@ class OrgelWartungAction implements GetRequestHandler
      *
      * @see GetRequestHandler::prepareGet()
      */
-    public function prepareGet()
+    public function prepareGet(): void
     {
         $this->mOrgelId = intval($_GET['oid']);
 //         $this->mDatum = trim($_GET['datum']);

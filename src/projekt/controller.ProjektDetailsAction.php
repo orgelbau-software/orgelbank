@@ -262,7 +262,7 @@ class ProjektDetailsAction implements GetRequestHandler, PostRequestHandler
      *
      * @see GetRequestHandler::validateGetRequest()
      */
-    public function validateGetRequest()
+    public function validateGetRequest(): bool
     {
         if (! isset($_GET['pid'])) {
             return false;
@@ -287,7 +287,7 @@ class ProjektDetailsAction implements GetRequestHandler, PostRequestHandler
      *
      * @see GetRequestHandler::prepareGet()
      */
-    public function prepareGet()
+    public function prepareGet(): void
     {}
 
     /**
@@ -296,7 +296,7 @@ class ProjektDetailsAction implements GetRequestHandler, PostRequestHandler
      *
      * @see PostRequestHandler::preparePost()
      */
-    public function preparePost()
+    public function preparePost(): void
     {}
 
     /**
