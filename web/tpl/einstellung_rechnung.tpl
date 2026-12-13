@@ -1,14 +1,22 @@
 <form method="post" action="index.php?page=7&do=120">
 <h3>Allgemeine Rechnungsdaten</h3>
 <table class="liste size100">
-<tr>
-	<th class="txt150">Standard Zahlungsziel</th>
-	<td>
-		<select name="zahlungsziel">
-			<!--Zahlungsziele-->
-		</select>
-	</td>
-</tr>
+	<tr>
+		<th class="txt150">Standard Zahlungsziel</th>
+		<td>
+			<select name="zahlungsziel">
+				<!--Zahlungsziele-->
+			</select>
+		</td>
+	</tr>
+	<tr>
+		<th class="txt150">IBAN:</th>
+		<td><input type="text" name="iban" value="<!--IBAN-->" size="60"/></td>
+	</tr>
+	<tr>
+		<th class="txt150">UmsatzsteuerID:</th>
+		<td><input type="text" name="umsatzsteuerid" value="<!--UmsatzsteuerID-->" size="60"/></td>
+	</tr>
 </table>
 <h3>Pflegerechnung Standardpositionen</h3>
 

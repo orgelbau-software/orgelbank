@@ -10,6 +10,9 @@ class EinstellungController
             $c = new ConstantSetter();
             
             $c->setStandardZahlungsziel($_POST['zahlungsziel']);
+
+            $c->setRechnungIBAN($_POST['iban']);
+            $c->setRechnungUmsatzsteuerID($_POST['umsatzsteuerid']);
             
             $c->setStandardPflegerechnungPos1($_POST['standardposition1']);
             $c->setStandardPflegerechnungPos2($_POST['standardposition2']);
@@ -55,6 +58,9 @@ class EinstellungController
                 $strTmp .= $tplSelect->getOutputAndRestore();
             }
             $tplEinstellung->replace("Zahlungsziele", $strTmp);
+
+            $tplEinstellung->replace("IBAN", ConstantLoader::getRechnungIBAN());
+            $tplEinstellung->replace("UmsatzsteuerID", ConstantLoader::getRechnungUmsatzsteuerID());
             
             $tplEinstellung->replace("Standardposition1", ConstantLoader::getStandardPflegerechnungPos1());
             $tplEinstellung->replace("Standardposition2", ConstantLoader::getStandardPflegerechnungPos2());

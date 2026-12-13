@@ -86,8 +86,8 @@ class RechnungReadOnlyRechnungAction  implements GetRequestHandler {
                 $o->getTemplate()->replace("AzubiLohn", $oRechnung->getAzubiLohn(false));
                 $o->getTemplate()->replace("Material", $oRechnung->getMaterial(false));
                 $o->getTemplate()->replace("Fahrtkosten", $oRechnung->getFahrtkosten(false));
-                $o->getTemplate()->replace("SummeAzubi", Rechnung::toWaehrung($oRechnung->getAzubiStd() * $oRechnung->getAzubiLohn()));
-                $o->getTemplate()->replace("SummeGeselle", Rechnung::toWaehrung($oRechnung->getGeselleStd() * $oRechnung->getGeselleLohn()));
+                $o->getTemplate()->replace("SummeAzubi", ($oRechnung->getAzubiStd() * $oRechnung->getAzubiLohn()));
+                $o->getTemplate()->replace("SummeGeselle", ($oRechnung->getGeselleStd() * $oRechnung->getGeselleLohn()));
                 $o->getTemplate()->replace("Betrag", $oRechnung->getNettoBetrag(false));
 
                 $o->getTemplate()->replace("Rechnungsdatum", $oRechnung->getDatum(false));

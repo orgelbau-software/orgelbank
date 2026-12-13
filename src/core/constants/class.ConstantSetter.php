@@ -10,8 +10,16 @@
 class ConstantSetter
 {
 
+    /**
+     * 
+     * @var HashTable
+     */
     private $htValues;
 
+    /**
+     * 
+     * @var DB
+     */
     private static $dbInstance;
 
     /**
@@ -183,6 +191,26 @@ class ConstantSetter
 					option_name = '" . $name . "'";
         Log::sql($sql);
         ConstantSetter::$dbInstance->NonSelectQuery($sql);
+    }
+
+    /**
+     * 
+     * @param string $text 
+     * @return void 
+     */
+    public function setRechnungIBAN($text): void
+    {
+        $this->saveConstante("rechnung_allgemein_iban", $text);
+    }
+
+    /**
+     * 
+     * @param string $text 
+     * @return void 
+     */
+    public function setRechnungUmsatzsteuerID($text): void
+    {
+        $this->saveConstante("rechnung_allgemein_ustid", $text);
     }
 }
 ?>
